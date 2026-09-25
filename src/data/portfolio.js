@@ -656,6 +656,166 @@ export const projects = [
     ],
   },
   {
+    id: 'latinsco',
+    folder: 'latinsco',
+    title: { es: 'Web del Canal', en: 'Channel Website' },
+    subtitle: { es: 'LATINSCO', en: 'LATINSCO' },
+    rarity: 'rare',
+    serie: 'LATINSCO',
+    year: '2026',
+    status: 'live',
+    description: {
+      es: 'Sitio por encargo para **LATINSCO**, un canal sobre emprendedores de LATAM, armado como un catálogo de streaming: cuatro series en carriles y un único modal de video. Mejoras de frontend con buenos diseños UX/UI para mejor experiencia de usuario.',
+      en: 'Commissioned site for **LATINSCO**, a channel about LATAM founders, built as a streaming catalogue: four series in rails and a single video modal. Frontend work with solid UX/UI design for a better user experience.',
+    },
+    longDescription: {
+      es: 'Sitio hecho por encargo para **LATINSCO**, un canal sobre el ecosistema emprendedor latinoamericano. Es el catálogo del canal en formato streaming: cuatro series en carriles, 48 capítulos y un solo modal de video. Desarrollé una mejora en el frontend con un mejor diseño de UX/UI para una mejor experiencia para el usuario, con interfaces de audio y video para poder visualizar los videos del propio canal de LATINSCO.',
+      en: 'Commissioned site for **LATINSCO**, a channel about the Latin American startup ecosystem. It is the channel catalogue in streaming format: four series in rails, 48 episodes and a single video modal. I built a frontend upgrade with better UX/UI design for a better user experience, with audio and video interfaces to watch the videos from LATINSCO\'s own channel.',
+    },
+    role: {
+      es: 'Diseño y desarrollo completo del sitio en React: el lenguaje de movimiento, el pipeline de métricas de YouTube y el deploy automático por FTP a Hostinger.',
+      en: 'Full design and development of the site in React: the motion language, the build-time YouTube metrics pipeline and the automatic FTP deploy to Hostinger.',
+    },
+    tech: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'HTML / CSS', 'YouTube',
+      'PHP', 'Hostinger', 'GitHub Actions', 'Git', 'GitHub', 'Claude Code', 'AI Cursor'],
+    highlights: {
+      es: [
+        'Catálogo tipo streaming', 'Carriles por serie', 'Un solo player',
+        'Métricas horneadas en el build', 'Proxy PHP con caché', 'Deploy por FTP',
+        'Movimiento cinematográfico', 'UX/UI Design',
+      ],
+      en: [
+        'Streaming-style catalogue', 'Rails per series', 'One single player',
+        'Metrics baked at build time', 'PHP proxy with cache', 'FTP deploy',
+        'Cinematic motion', 'UX/UI Design',
+      ],
+    },
+    // Mismo criterio que 'uca-planner': números de escala del sitio, no del canal. Los
+    // suscriptores y las vistas son del CLIENTE y salen de su contenido, no de este
+    // código: por eso no están acá, ni con nota. Lo que sí es de este proyecto es cuánto
+    // catálogo sostiene la página y con qué está construida.
+    impact: {
+      kind: 'metrics',
+      items: [
+        { value: 48, label: { es: 'capítulos', en: 'episodes' } },
+        { value: 4, label: { es: 'series', en: 'series' } },
+        { value: 20, label: { es: 'componentes', en: 'components' } },
+      ],
+    },
+    color: 'from-slate-700 to-blue-900',
+    icon: 'Clapperboard',
+    url: 'https://latinsco.com',
+    imageBackground: '/projects/latinsco.png',
+    previews: [
+      {
+        src: '/projects/previews/latinsco-1.png',
+        title: { es: 'Carriles de series', en: 'Series rails' },
+        impact: {
+          kind: 'metrics',
+          items: [
+            { value: 4, label: { es: 'series', en: 'series' } },
+            { value: 48, label: { es: 'capítulos', en: 'episodes' } },
+            { value: 3, label: { es: 'tamaños de imagen', en: 'image sizes' } },
+          ],
+        },
+        longDescription: {
+          es: 'Las cuatro series viven en carriles en las que se pueden desplazar libremente y el catálogo entero es **estático a propósito**: los capítulos están escritos en un archivo de datos con su id de YouTube. El verdadero desafío fue cómo manejar las miniaturas: salen directo de los servidores de YouTube y se elige la calidad según dónde se dibuja la imagen, para poder renderizar las imagenes de una mejor manera.',
+          en: 'The four series live in rails you can scroll through freely, and the whole catalogue is **static on purpose**: the episodes are written in a data file with their YouTube id. The real challenge was handling the thumbnails: they come straight from YouTube servers and the quality is picked by where the image is drawn, to render the images in a better way.',
+        },
+        description: {
+          es: 'Las cuatro series viven en carriles en las que se pueden desplazar libremente. El catálogo es **estático a propósito** y las miniaturas salen directo de YouTube, con la calidad elegida según dónde se dibuja cada imagen.',
+          en: 'The four series live in rails you can scroll through freely. The catalogue is **static on purpose** and the thumbnails come straight from YouTube, at the quality picked by where each image is drawn.',
+        },
+      },
+    ],
+  },
+  {
+    id: 'nc-camisetas',
+    folder: 'nc-camisetas',
+    title: { es: 'Catálogo de Camisetas', en: 'Jersey Catalogue' },
+    subtitle: { es: 'NC Camisetas', en: 'NC Camisetas' },
+    // 'rare' = 1 gema, la figurita común de la colección (ver `RARITY` en src/lib/rarity.js).
+    rarity: 'rare',
+    serie: 'NC Camisetas',
+    year: '2026',
+    status: 'live',
+    description: {
+      es: 'Catálogo web para **NC Camisetas**, un emprendimiento argentino de ropa de fútbol: explorás por liga y equipo, elegís una prenda y con un toque abrís **WhatsApp** con el mensaje ya armado. Es una vitrina, no un e-commerce: sin carrito, sin login y sin backend.',
+      en: 'Web catalogue for **NC Camisetas**, an Argentine football-apparel business: browse by league and team, pick a garment and open **WhatsApp** with the message already written in one tap. A showcase, not an e-commerce: no cart, no login and no backend.',
+    },
+    longDescription: {
+      es: 'Catálogo web para **NC Camisetas**, un emprendimiento argentino que vende camisetas, shorts y buzos de fútbol, muchas retro. No es un e-commerce: es una vitrina con 217 prendas donde el cliente explora por liga y equipo, filtra y busca, y con un toque abre **WhatsApp** o Instagram con un mensaje ya armado sobre esa prenda. La venta se cierra ahí. Sin backend: el catálogo es un JSON y el estado vive en la URL. Mobile-first, porque el tráfico llega desde redes.',
+      en: 'Web catalogue for **NC Camisetas**, an Argentine business selling football jerseys, shorts and sweatshirts, many retro. Not an e-commerce: a showcase of 217 garments where the customer browses by league and team, filters and searches, and in one tap opens **WhatsApp** or Instagram with a message already written about that garment. The sale closes there. No backend: the catalogue is a JSON file and the state lives in the URL. Mobile-first, since the traffic comes from social media.',
+    },
+    role: {
+      es: 'Diseño y desarrollo completo del sitio en React: el explorador de catálogo, los mensajes armados hacia **WhatsApp** y la optimización de rendimiento en celular.',
+      en: 'Full design and development of the site in React: the catalogue explorer, the pre-written **WhatsApp** messages and the mobile performance optimization.',
+    },
+    // Sólo tecnologías con logo propio (ver el comentario de 'dashboard-ac'): CSS Modules,
+    // Motion y Playwright son parte del stack pero no tienen ícono en `techIcons`.
+    tech: ['React', 'Vite', 'JavaScript', 'HTML / CSS', 'Python', 'Vercel', 'Whatsapp',
+      'Git', 'GitHub', 'Claude Code'],
+    highlights: {
+      es: [
+        'Explorador liga → equipo', 'Filtros y buscador', 'Mensaje de WhatsApp armado',
+        'Paginación', 'Estado en la URL', 'Mobile-first', 'Sin backend', 'UX/UI Design',
+      ],
+      en: [
+        'League → team explorer', 'Filters & search', 'Pre-written WhatsApp message',
+        'Pagination', 'State in the URL', 'Mobile-first', 'No backend', 'UX/UI Design',
+      ],
+    },
+    // Mismo criterio que 'uca-planner': números de escala del proyecto, no de negocio.
+    // Verificados contra src/data/products.json y leagues.js del repo nc-camisetas
+    // (2026-09-25): 217 prendas, 39 equipos, 8 ligas.
+    impact: {
+      kind: 'metrics',
+      items: [
+        { value: 217, label: { es: 'prendas', en: 'garments' } },
+        { value: 39, label: { es: 'equipos', en: 'teams' } },
+        { value: 8, label: { es: 'ligas', en: 'leagues' } },
+      ],
+    },
+    color: 'from-slate-900 to-blue-900',
+    icon: 'Shirt',
+    url: 'https://nc-camisetas.vercel.app',
+    // Portada con el logo de la marca, en el mismo formato que las de 'latinsco' y
+    // 'coming-soon' (Uply): 1200×600, ícono de 300×300 centrado sobre un degradado radial.
+    imageBackground: '/projects/nc-camisetas.png',
+    // Captura real del sitio en producción (1440×960, 2026-09-25), con "Liga Argentina"
+    // elegida para que se vea el segundo nivel liga → equipo. Va en JPEG y no en PNG porque
+    // es casi todo fotografía: 281 kB contra 900 kB.
+    previews: [
+      {
+        src: '/projects/previews/nc-camisetas-1.png',
+        title: { es: 'Explorador de catálogo', en: 'Catalogue explorer' },
+        // Escala del explorador, no de negocio. 7 son los parámetros de URL que entiende
+        // (league, team, type, era, q, page, p); no todos conviven, porque con un equipo
+        // elegido la liga se omite. Por eso se dice "parámetros" y no "filtros".
+        impact: {
+          kind: 'metrics',
+          items: [
+            { value: 5, label: { es: 'tipos de prenda', en: 'garment types' } },
+            { value: 111, label: { es: 'prendas retro', en: 'retro garments' } },
+            { value: 7, label: { es: 'parámetros de URL', en: 'URL parameters' } },
+          ],
+        },
+        role: {
+          es: 'Diseño y desarrollo del explorador de dos niveles y de los filtros con **contadores**, con todo el estado guardado en la URL para poder compartir cada vista.',
+          en: 'Design and development of the two-level explorer and the filters with **counters**, with all the state saved in the URL so every view can be shared.',
+        },
+        longDescription: {
+          es: 'El **explorador** del catálogo: se entra por liga y, al elegir una, aparece la fila de equipos. Encima se combinan tipo de prenda, época (actuales o retro) y un buscador sin acentos ni mayúsculas. Cada chip lleva su **contador** y se atenúa y deshabilita si con los otros filtros quedaría en cero. Todo el estado vive en la URL, así que cualquier vista se puede compartir, y la grilla se pagina para cargar pocas fotos a la vez en el celular.',
+          en: 'The catalogue **explorer**: you enter by league and, once you pick one, the row of teams appears. On top you can combine garment type, era (current or retro) and a search that ignores accents and case. Every chip carries its **counter** and dims and disables itself if it would end up at zero with the other filters. All the state lives in the URL, so any view can be shared, and the grid is paginated to load few photos at a time on a phone.',
+        },
+        description: {
+          es: 'El **explorador** del catálogo: se entra por liga y aparece la fila de equipos, y encima se combinan tipo de prenda, época y buscador. Cada chip lleva su **contador** y se atenúa si quedaría en cero. Todo el estado vive en la URL, así que cualquier vista se puede compartir.',
+          en: 'The catalogue **explorer**: you enter by league and the row of teams appears, and on top you combine garment type, era and search. Every chip carries its **counter** and dims if it would end up at zero. All the state lives in the URL, so any view can be shared.',
+        },
+      },
+    ],
+  },
+  {
     id: 'estetica-app',
     folder: 'estetica-app',
     title: { es: 'Sistema de Turnos', en: 'Appointment System' },
@@ -759,80 +919,6 @@ export const projects = [
         description: {
           es: 'El **panel de disponibilidad** semanal: duración de los turnos, franjas por día y reglas de sobreturno, más link de reserva, usuarios y reseñas. La disponibilidad se guarda como JSON y no como columnas fijas por día, así cada centro define sus horarios sin pedir una migración.',
           en: 'The weekly **availability panel**: appointment durations, per-day ranges and overbooking rules, plus booking link, users and ratings. Availability is stored as JSON instead of fixed per-weekday columns, so each center sets its own schedule without needing a migration.',
-        },
-      },
-    ],
-  },
-  {
-    id: 'latinsco',
-    folder: 'latinsco',
-    title: { es: 'Web del Canal', en: 'Channel Website' },
-    subtitle: { es: 'LATINSCO', en: 'LATINSCO' },
-    rarity: 'rare',
-    serie: 'LATINSCO',
-    year: '2026',
-    status: 'live',
-    description: {
-      es: 'Sitio por encargo para **LATINSCO**, un canal sobre emprendedores de LATAM, armado como un catálogo de streaming: cuatro series en carriles y un único modal de video. Mejoras de frontend con buenos diseños UX/UI para mejor experiencia de usuario.',
-      en: 'Commissioned site for **LATINSCO**, a channel about LATAM founders, built as a streaming catalogue: four series in rails and a single video modal. Frontend work with solid UX/UI design for a better user experience.',
-    },
-    longDescription: {
-      es: 'Sitio hecho por encargo para **LATINSCO**, un canal sobre el ecosistema emprendedor latinoamericano. Es el catálogo del canal en formato streaming: cuatro series en carriles, 48 capítulos y un solo modal de video. Desarrollé una mejora en el frontend con un mejor diseño de UX/UI para una mejor experiencia para el usuario, con interfaces de audio y video para poder visualizar los videos del propio canal de LATINSCO.',
-      en: 'Commissioned site for **LATINSCO**, a channel about the Latin American startup ecosystem. It is the channel catalogue in streaming format: four series in rails, 48 episodes and a single video modal. I built a frontend upgrade with better UX/UI design for a better user experience, with audio and video interfaces to watch the videos from LATINSCO\'s own channel.',
-    },
-    role: {
-      es: 'Diseño y desarrollo completo del sitio en React: el lenguaje de movimiento, el pipeline de métricas de YouTube y el deploy automático por FTP a Hostinger.',
-      en: 'Full design and development of the site in React: the motion language, the build-time YouTube metrics pipeline and the automatic FTP deploy to Hostinger.',
-    },
-    tech: ['React', 'Vite', 'Tailwind CSS', 'JavaScript', 'HTML / CSS', 'YouTube',
-      'PHP', 'Hostinger', 'GitHub Actions', 'Git', 'GitHub', 'Claude Code', 'AI Cursor'],
-    highlights: {
-      es: [
-        'Catálogo tipo streaming', 'Carriles por serie', 'Un solo player',
-        'Métricas horneadas en el build', 'Proxy PHP con caché', 'Deploy por FTP',
-        'Movimiento cinematográfico', 'UX/UI Design',
-      ],
-      en: [
-        'Streaming-style catalogue', 'Rails per series', 'One single player',
-        'Metrics baked at build time', 'PHP proxy with cache', 'FTP deploy',
-        'Cinematic motion', 'UX/UI Design',
-      ],
-    },
-    // Mismo criterio que 'uca-planner': números de escala del sitio, no del canal. Los
-    // suscriptores y las vistas son del CLIENTE y salen de su contenido, no de este
-    // código: por eso no están acá, ni con nota. Lo que sí es de este proyecto es cuánto
-    // catálogo sostiene la página y con qué está construida.
-    impact: {
-      kind: 'metrics',
-      items: [
-        { value: 48, label: { es: 'capítulos', en: 'episodes' } },
-        { value: 4, label: { es: 'series', en: 'series' } },
-        { value: 20, label: { es: 'componentes', en: 'components' } },
-      ],
-    },
-    color: 'from-slate-700 to-blue-900',
-    icon: 'Clapperboard',
-    url: 'https://latinsco.com',
-    imageBackground: '/projects/latinsco.png',
-    previews: [
-      {
-        src: '/projects/previews/latinsco-1.png',
-        title: { es: 'Carriles de series', en: 'Series rails' },
-        impact: {
-          kind: 'metrics',
-          items: [
-            { value: 4, label: { es: 'series', en: 'series' } },
-            { value: 48, label: { es: 'capítulos', en: 'episodes' } },
-            { value: 3, label: { es: 'tamaños de imagen', en: 'image sizes' } },
-          ],
-        },
-        longDescription: {
-          es: 'Las cuatro series viven en carriles en las que se pueden desplazar libremente y el catálogo entero es **estático a propósito**: los capítulos están escritos en un archivo de datos con su id de YouTube. El verdadero desafío fue cómo manejar las miniaturas: salen directo de los servidores de YouTube y se elige la calidad según dónde se dibuja la imagen, para poder renderizar las imagenes de una mejor manera.',
-          en: 'The four series live in rails you can scroll through freely, and the whole catalogue is **static on purpose**: the episodes are written in a data file with their YouTube id. The real challenge was handling the thumbnails: they come straight from YouTube servers and the quality is picked by where the image is drawn, to render the images in a better way.',
-        },
-        description: {
-          es: 'Las cuatro series viven en carriles en las que se pueden desplazar libremente. El catálogo es **estático a propósito** y las miniaturas salen directo de YouTube, con la calidad elegida según dónde se dibuja cada imagen.',
-          en: 'The four series live in rails you can scroll through freely. The catalogue is **static on purpose** and the thumbnails come straight from YouTube, at the quality picked by where each image is drawn.',
         },
       },
     ],

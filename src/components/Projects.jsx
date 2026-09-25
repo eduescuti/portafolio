@@ -5,6 +5,9 @@ import { useCardLink } from '../lib/useCardLink'
 import Reveal from './Reveal'
 import ProjectCard from './ProjectCard'
 
+// Con cantidad impar de proyectos, la última figurita quedaría sola en la segunda columna.
+const isOddLast = (i) => projects.length % 2 === 1 && i === projects.length - 1
+
 /**
  * Sección de Proyectos: una página de álbum de figuritas.
  *
@@ -77,7 +80,18 @@ export default function Projects() {
         {/* Una figurita por fila en mobile, a ancho completo de la columna. */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
           {projects.map((project, i) => (
-            <Reveal key={project.id} delay={(i % 2) * 80} className="min-w-0">
+            <Reveal
+              key={project.id}
+              delay={(i % 2) * 80}
+              className={`min-w-0 ${
+                // Cantidad impar: la última ocupa las dos columnas pero con el ancho de una
+                // sola (mitad del contenedor menos media separación, `gap-6` = 1.5rem) y
+                // queda centrada, en vez de quedar huérfana a la izquierda.
+                isOddLast(i)
+                  ? 'sm:col-span-2 sm:w-[calc((100%-1.5rem)/2)] sm:justify-self-center'
+                  : ''
+              }`}
+            >
               <ProjectCard
                 project={project}
                 t={t}
