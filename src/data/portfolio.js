@@ -532,7 +532,7 @@ export const projects = [
         en: 'Real infrastructure and operation',
       },
       items: [
-        { value: 7000, prefix: '+', label: { es: 'conversaciones', en: 'conversations' } },
+        { value: 10000, prefix: '+', label: { es: 'conversaciones', en: 'conversations' } },
         { value: 27, prefix: '+', label: { es: 'workflows en n8n', en: 'n8n workflows' } },
         { value: 8, prefix: '+', label: { es: 'microservicios', en: 'microservices' } },
       ],
@@ -566,7 +566,7 @@ export const projects = [
     folder: 'docapp-go',
     title: { es: 'DocApp Go', en: 'DocApp Go' },
     subtitle: { es: 'Proyecto universitario UCA', en: 'UCA university project' },
-    // 'epic' = 2 gemas. Va antes que 'uca-planner': mismo nivel, pero es el más reciente.
+    // 'epic' = 2 gemas: es el último de los épicos del mazo.
     rarity: 'epic',
     serie: 'UCA',
     year: '2026',
@@ -638,100 +638,6 @@ export const projects = [
         description: {
           es: 'A la izquierda, el **inicio del paciente** en modo claro: próximo turno, accesos rápidos y mapa de instituciones cercanas. A la derecha, la **reserva de un turno** en modo oscuro: fecha, horario, hospital, especialidad y profesional, y cada paso se habilita al completar el anterior.',
           en: 'On the left, the **patient home** in light mode: next appointment, quick access and a map of nearby institutions. On the right, **booking an appointment** in dark mode: date, time, hospital, specialty and doctor, and each step unlocks once the previous one is done.',
-        },
-      },
-    ],
-  },
-  {
-    id: 'uca-planner',
-    folder: 'uca-planner',
-    title: { es: 'UCA Planner', en: 'UCA Planner' },
-    subtitle: { es: 'Proyecto universitario UCA', en: 'UCA university project' },
-    rarity: 'epic',
-    serie: 'UCA',
-    year: '2024',
-    status: 'live',
-    description: {
-      es: 'Un **organizador de horarios** que surgió en la universidad y hoy está en producción. Permite armar la semana en una grilla visual y ver las superposiciones antes de inscribirse. Backend en TiDB usando MySQL, con **roles admin/alumno**, control de cupos y validaciones en tiempo real.',
-      en: 'A **schedule organizer** that started at university and now is running in production. It lets students build their weekly schedule using a visual timetable and detect conflicts before enrolling. The backend is built with TiDB, MySQL and includes admin/student roles, capacity management, and real-time validation.',
-    },
-    longDescription: {
-      es: 'Este es un **organizador de horarios**: un proyecto que surgió en la universidad y que hoy está en producción. UCA Planner permite armar la semana de manera sencilla, en una grilla visual, y detectar superposiciones antes de inscribirse a las comisiones. Es muy útil para los alumnos que tienen la cursada un poco desordenada y no saben cómo organizarla. Uso backend en TiDB usando MySQL, con roles de administrador y alumno, control de cupos y validaciones en tiempo real.',
-      en: 'This is a **schedule organizer**: a project that started at university and now is running in production. UCA Planner lets you lay out your week easily, on a visual grid, and spot overlaps before enrolling in course sections. Useful for students whose term is a bit of a mess and who do not know how to organize it. I use a TiDB backend on MySQL, with admin/student roles, capacity control and real time validation.',
-    },
-    role: {
-      es: 'Desarrollo Backend en Flask, modelo de datos en MySQL usando TiDB y desarrollo frontend de la grilla visual de horarios, hecho con **Motion** para la experiencia de uso.',
-      en: 'Flask backend, MySQL data model on TiDB and frontend development of the visual timetable grid, built with **Motion** for the user experience.',
-    },
-    tech: ['Python', 'Flask', 'MySQL', 'XAMPP', 'JavaScript', 'HTML/CSS', 'AWS', 'Git', 'GitHub'],
-    highlights: {
-      es: [
-        'Grilla de horarios', 'Control de cupos', 'Validaciones en tiempo real',
-        'Materias y comisiones', 'Inscripciones', 'Roles admin/alumno', 'MySQL',
-      ],
-      en: [
-        'Timetable grid', 'Capacity control', 'Real-time validation',
-        'Subjects & sections', 'Enrollments', 'Admin/student roles', 'MySQL',
-      ],
-    },
-    // Números de escala del proyecto, no de negocio: no hay clientes pagando ni resultados
-    // que reportar, y esto es lo que sí es verificable y propio. Por eso van sin `note`
-    // —no hay atribución que aclarar— y por eso el marcador ya no titula "Impacto" (ver
-    // `ImpactBlock`): cada cifra dice en su etiqueta exactamente qué está contando.
-    impact: {
-      kind: 'metrics',
-      items: [
-        { value: 29, label: { es: 'rutas backend', en: 'backend routes' } },
-        { value: 8, label: { es: 'tablas de datos', en: 'data tables' } },
-        { value: 2, label: { es: 'roles admin/alumno', en: 'admin/student roles' } },
-      ],
-    },
-    color: 'from-blue-800 to-black-800',
-    icon: 'GraduationCap',
-    url: 'https://uca-planner.vercel.app/',
-    imageBackground: '/projects/uca-planner.png',
-    previews: [
-      {
-        src: '/projects/previews/uca-planner-1.png',
-        title: { es: 'Página Principal', en: 'Main page' },
-        impact: {
-          kind: 'metrics',
-          items: [
-            { value: 15, label: { es: 'pantallas', en: 'screens' } },
-            { value: 77, label: { es: 'funciones backend', en: 'backend functions' } },
-            { value: 5, label: { es: 'dependencias', en: 'dependencies' } },
-          ],
-        },
-        longDescription: {
-          es: 'Esta es una representación de cómo se ve la página principal de UCA Planner: una interfaz hecha puramente con HTML, CSS y JavaScript, que utiliza **Motion** también en el frontend para tener una mejor experiencia de usuario. Consta de una pantalla de inicio de sesión y de registro simple, para poder hacer el organizador customizable para cada alumno y que cada uno guarde los horarios que arme. El stack es liviano a propósito: cinco dependencias.',
-          en: 'This is a representation of how UCA Planner main page looks: an interface built purely with HTML, CSS and JavaScript, which also uses **Motion** on the frontend for a better user experience. It has a simple sign in and sign up screen, so the organizer can be customized per student and each one can save the schedules they build. The stack is deliberately light: five dependencies.',
-        },
-        description: {
-          es: 'Página principal de UCA Planner, hecha puramente con HTML, CSS y JavaScript, con **Motion** para la experiencia de uso. Consta de un inicio de sesión y registro simple, para que cada alumno guarde los horarios que arme. Stack liviano a propósito: cinco dependencias.',
-          en: 'UCA Planner main page, built purely with HTML, CSS and JavaScript, with **Motion** for the experience. It has a simple sign in and sign up, so each student can save the schedules they build. Deliberately light stack: five dependencies.',
-        },
-      },
-      {
-        src: '/projects/previews/uca-planner-2.png',
-        title: { es: 'Organizador de horarios', en: 'Timetable organizer' },
-        impact: {
-          kind: 'metrics',
-          items: [
-            // "5×8" y no dos ítems separados: la grilla es una sola cosa —cinco días por
-            // ocho franjas— y partirla en dos columnas del marcador haría que pareciera
-            // que son dos datos distintos.
-            { value: 5, suffix: '×8', label: { es: 'días × franjas', en: 'days × slots' } },
-            { value: 7, label: { es: 'validaciones live', en: 'live validations' } },
-            { value: 15, label: { es: 'llamadas AJAX', en: 'AJAX calls' } },
-          ],
-        },
-        longDescription: {
-          es: 'Organizador semanal con las **materias de la cursada** elegidas, cada una con su color y su franja horaria, para detectar superposiciones de un vistazo antes de inscribirse. El cupo se verifica contra la base en el momento de inscribirse y no al armar la grilla: dos alumnos anotándose a la vez no pueden quedarse los dos con el último lugar. Usé el mismo criterio en los formularios, donde cada campo dispara su propia consulta y el error aparece al lado, no después de mandar todo.',
-          en: 'Weekly organizer with the chosen **subjects**, each with its own color and time slot, to spot overlaps at a glance before enrolling. Capacity is checked against the database at enrollment time, not while building the grid: two students enrolling at once cannot both take the last seat. I used the same approach on the forms, where each field fires its own request and the error shows up next to it, not after submitting.',
-        },
-        description: {
-          es: 'Organizador semanal con las **materias de la cursada** elegidas, cada una con su color y su franja, para ver las superposiciones de un vistazo. El cupo se verifica contra la base al inscribirse y no al armar la grilla, así que dos alumnos a la vez no se quedan los dos con el último lugar.',
-          en: 'Weekly organizer with the chosen **subjects**, each with its color and slot, to see overlaps at a glance. Capacity is checked against the database at enrollment time, not while building the grid, so two students at once cannot both take the last seat.',
         },
       },
     ],
@@ -897,6 +803,101 @@ export const projects = [
     ],
   },
   {
+    id: 'uca-planner',
+    folder: 'uca-planner',
+    title: { es: 'UCA Planner', en: 'UCA Planner' },
+    subtitle: { es: 'Proyecto universitario UCA', en: 'UCA university project' },
+    // 'rare' = 1 gema. Bajó de épica a rara y va detrás de 'nc-camisetas'.
+    rarity: 'rare',
+    serie: 'UCA',
+    year: '2024',
+    status: 'live',
+    description: {
+      es: 'Un **organizador de horarios** que surgió en la universidad y hoy está en producción. Permite armar la semana en una grilla visual y ver las superposiciones antes de inscribirse. Backend en TiDB usando MySQL, con **roles admin/alumno**, control de cupos y validaciones en tiempo real.',
+      en: 'A **schedule organizer** that started at university and now is running in production. It lets students build their weekly schedule using a visual timetable and detect conflicts before enrolling. The backend is built with TiDB, MySQL and includes admin/student roles, capacity management, and real-time validation.',
+    },
+    longDescription: {
+      es: 'Este es un **organizador de horarios**: un proyecto que surgió en la universidad y que hoy está en producción. UCA Planner permite armar la semana de manera sencilla, en una grilla visual, y detectar superposiciones antes de inscribirse a las comisiones. Es muy útil para los alumnos que tienen la cursada un poco desordenada y no saben cómo organizarla. Uso backend en TiDB usando MySQL, con roles de administrador y alumno, control de cupos y validaciones en tiempo real.',
+      en: 'This is a **schedule organizer**: a project that started at university and now is running in production. UCA Planner lets you lay out your week easily, on a visual grid, and spot overlaps before enrolling in course sections. Useful for students whose term is a bit of a mess and who do not know how to organize it. I use a TiDB backend on MySQL, with admin/student roles, capacity control and real time validation.',
+    },
+    role: {
+      es: 'Desarrollo Backend en Flask, modelo de datos en MySQL usando TiDB y desarrollo frontend de la grilla visual de horarios, hecho con **Motion** para la experiencia de uso.',
+      en: 'Flask backend, MySQL data model on TiDB and frontend development of the visual timetable grid, built with **Motion** for the user experience.',
+    },
+    tech: ['Python', 'Flask', 'MySQL', 'XAMPP', 'JavaScript', 'HTML/CSS', 'AWS', 'Git', 'GitHub'],
+    highlights: {
+      es: [
+        'Grilla de horarios', 'Control de cupos', 'Validaciones en tiempo real',
+        'Materias y comisiones', 'Inscripciones', 'Roles admin/alumno', 'MySQL',
+      ],
+      en: [
+        'Timetable grid', 'Capacity control', 'Real-time validation',
+        'Subjects & sections', 'Enrollments', 'Admin/student roles', 'MySQL',
+      ],
+    },
+    // Números de escala del proyecto, no de negocio: no hay clientes pagando ni resultados
+    // que reportar, y esto es lo que sí es verificable y propio. Por eso van sin `note`
+    // —no hay atribución que aclarar— y por eso el marcador ya no titula "Impacto" (ver
+    // `ImpactBlock`): cada cifra dice en su etiqueta exactamente qué está contando.
+    impact: {
+      kind: 'metrics',
+      items: [
+        { value: 29, label: { es: 'rutas backend', en: 'backend routes' } },
+        { value: 8, label: { es: 'tablas de datos', en: 'data tables' } },
+        { value: 2, label: { es: 'roles admin/alumno', en: 'admin/student roles' } },
+      ],
+    },
+    color: 'from-blue-800 to-black-800',
+    icon: 'GraduationCap',
+    url: 'https://uca-planner.vercel.app/',
+    imageBackground: '/projects/uca-planner.png',
+    previews: [
+      {
+        src: '/projects/previews/uca-planner-1.png',
+        title: { es: 'Página Principal', en: 'Main page' },
+        impact: {
+          kind: 'metrics',
+          items: [
+            { value: 15, label: { es: 'pantallas', en: 'screens' } },
+            { value: 77, label: { es: 'funciones backend', en: 'backend functions' } },
+            { value: 5, label: { es: 'dependencias', en: 'dependencies' } },
+          ],
+        },
+        longDescription: {
+          es: 'Esta es una representación de cómo se ve la página principal de UCA Planner: una interfaz hecha puramente con HTML, CSS y JavaScript, que utiliza **Motion** también en el frontend para tener una mejor experiencia de usuario. Consta de una pantalla de inicio de sesión y de registro simple, para poder hacer el organizador customizable para cada alumno y que cada uno guarde los horarios que arme. El stack es liviano a propósito: cinco dependencias.',
+          en: 'This is a representation of how UCA Planner main page looks: an interface built purely with HTML, CSS and JavaScript, which also uses **Motion** on the frontend for a better user experience. It has a simple sign in and sign up screen, so the organizer can be customized per student and each one can save the schedules they build. The stack is deliberately light: five dependencies.',
+        },
+        description: {
+          es: 'Página principal de UCA Planner, hecha puramente con HTML, CSS y JavaScript, con **Motion** para la experiencia de uso. Consta de un inicio de sesión y registro simple, para que cada alumno guarde los horarios que arme. Stack liviano a propósito: cinco dependencias.',
+          en: 'UCA Planner main page, built purely with HTML, CSS and JavaScript, with **Motion** for the experience. It has a simple sign in and sign up, so each student can save the schedules they build. Deliberately light stack: five dependencies.',
+        },
+      },
+      {
+        src: '/projects/previews/uca-planner-2.png',
+        title: { es: 'Organizador de horarios', en: 'Timetable organizer' },
+        impact: {
+          kind: 'metrics',
+          items: [
+            // "5×8" y no dos ítems separados: la grilla es una sola cosa —cinco días por
+            // ocho franjas— y partirla en dos columnas del marcador haría que pareciera
+            // que son dos datos distintos.
+            { value: 5, suffix: '×8', label: { es: 'días × franjas', en: 'days × slots' } },
+            { value: 7, label: { es: 'validaciones live', en: 'live validations' } },
+            { value: 15, label: { es: 'llamadas AJAX', en: 'AJAX calls' } },
+          ],
+        },
+        longDescription: {
+          es: 'Organizador semanal con las **materias de la cursada** elegidas, cada una con su color y su franja horaria, para detectar superposiciones de un vistazo antes de inscribirse. El cupo se verifica contra la base en el momento de inscribirse y no al armar la grilla: dos alumnos anotándose a la vez no pueden quedarse los dos con el último lugar. Usé el mismo criterio en los formularios, donde cada campo dispara su propia consulta y el error aparece al lado, no después de mandar todo.',
+          en: 'Weekly organizer with the chosen **subjects**, each with its own color and time slot, to spot overlaps at a glance before enrolling. Capacity is checked against the database at enrollment time, not while building the grid: two students enrolling at once cannot both take the last seat. I used the same approach on the forms, where each field fires its own request and the error shows up next to it, not after submitting.',
+        },
+        description: {
+          es: 'Organizador semanal con las **materias de la cursada** elegidas, cada una con su color y su franja, para ver las superposiciones de un vistazo. El cupo se verifica contra la base al inscribirse y no al armar la grilla, así que dos alumnos a la vez no se quedan los dos con el último lugar.',
+          en: 'Weekly organizer with the chosen **subjects**, each with its color and slot, to see overlaps at a glance. Capacity is checked against the database at enrollment time, not while building the grid, so two students at once cannot both take the last seat.',
+        },
+      },
+    ],
+  },
+  {
     id: 'estetica-app',
     folder: 'estetica-app',
     title: { es: 'Sistema de Turnos', en: 'Appointment System' },
@@ -1014,12 +1015,12 @@ export const projects = [
     year: '2026',
     status: 'live',
     description: {
-      es: 'Comparador de **presupuesto por persona** y muestra de **destinos** para decidir un viaje entre amigos. El proyecto está pensado únicamente para uso personal, pero podría escalar e intentar hacerlo para muchas más personas también algún día.',
-      en: '**Per-person budget** comparator and **destination** browser for deciding a trip among friends. The project is meant for personal use only, but it could scale and one day be opened up to a lot more people.',
+      es: 'Página para decidir un viaje entre amigos: cada plan es una **carpeta** con sus propuestas, el **presupuesto por persona** actualizado todos los días y una votación con nombre. Hoy la uso con mi grupo de amigos, pero podría escalar a muchas más personas.',
+      en: 'A page for deciding a trip among friends: each plan is a **folder** with its proposals, the **per-person budget** updated every day and a vote by name. Today I use it with my group of friends, but it could scale to many more people.',
     },
     longDescription: {
-      es: 'Una página para que un grupo de amigos decida a dónde viajar mirando el **presupuesto por persona** y pueda organizar incluso también el **destino** de su viaje. El proyecto puede estar pensado para poder escalarlo todavía a más, pero hoy en día únicamente lo utilizo para mi y mi grupo de amigos. Tiene un sistema de votación severless que puede mantenerse según qué dispositivo y qué browser estés usando.',
-      en: 'A page for a group of friends to decide where to travel by looking at the **per-person budget**, and to organise the **destination** of the trip as well. The project could be scaled up further, but today I only use it for me and my group of friends. It has a serverless voting system that carries over depending on which device and which browser you are using.',
+      es: 'Una página para que un grupo de amigos decida a dónde viajar. Cada plan (Año Nuevo, Semana Santa, Julio / Agosto) es una **carpeta** con sus propias fechas y propuestas, y desde el inicio se ve quién va ganando y desde cuánto sale cada una. Adentro, el **presupuesto por persona** se actualiza todos los días, hay votación con nombre atado al dispositivo y comentarios. Se instala como app y abre aunque haya poca señal. Hoy la uso solo con mi grupo de amigos.',
+      en: 'A page for a group of friends to decide where to travel. Each plan (New Year, Easter, July / August) is a **folder** with its own dates and proposals, and the home screen shows who is winning and how much each one starts at. Inside, the **per-person budget** updates every day, with a vote by name tied to the device and comments. It installs as an app and opens even with poor signal. Today I only use it with my group of friends.',
     },
     role: {
       es: 'Producto, diseño y desarrollo completo: el front sin framework ni build, el job diario de GitHub Actions y la función serverless de votación sobre Redis.',
@@ -1029,60 +1030,84 @@ export const projects = [
       'Git', 'GitHub', 'Claude Code', 'AI Cursor'],
     highlights: {
       es: [
-        'Presupuesto por persona', 'Actualización diaria', 'Avión vs. auto',
-        'Curva de 30 días', 'Votación compartida', 'Varios planes de viaje',
+        'Carpetas por plan', 'Presupuesto por persona', 'Actualización diaria',
+        'Avión vs. auto', 'Votación con nombre', 'Instalable como app',
         'Sin build ni dependencias', 'UX/UI Design',
       ],
       en: [
-        'Per-person budget', 'Daily updates', 'Plane vs. car',
-        '30-day curve', 'Shared voting', 'Several trip plans',
+        'Folders per plan', 'Per-person budget', 'Daily updates',
+        'Plane vs. car', 'Vote by name', 'Installable as an app',
         'No build, no dependencies', 'UX/UI Design',
       ],
     },
     // Mismo criterio que 'uca-planner': números de escala del proyecto, no de negocio.
-    // El 0 no es un hueco: es el dato. El sitio no tiene un solo paquete de npm, y por eso
-    // entra entero en el plan gratis de Vercel — es la decisión que define al proyecto.
+    // Contados sobre public/data/viajes.json del sitio en producción (2026-11-27): 5 planes
+    // con 7 + 4 + 3 + 3 + 2 destinos. El 0 no es un hueco: es el dato. El sitio no tiene un
+    // solo paquete de npm, y por eso entra entero en el plan gratis de Vercel.
     impact: {
       kind: 'metrics',
       items: [
-        { value: 12, label: { es: 'destinos comparados', en: 'destinations compared' } },
-        { value: 3, label: { es: 'planes de viaje', en: 'trip plans' } },
-        { value: 7, label: { es: 'propuestas', en: 'proposals' } },
+        { value: 5, label: { es: 'carpetas de viaje', en: 'trip folders' } },
+        { value: 19, label: { es: 'propuestas', en: 'proposals' } },
+        { value: 0, label: { es: 'dependencias npm', en: 'npm dependencies' } },
       ],
     },
-    // En mobile "destinos comparados" no entra en una columna de ~95px. Las tres etiquetas
-    // cortas dicen lo mismo: el contexto de qué se compara ya lo da el resto de la carta.
+    // Etiquetas cortas para las columnas de ~95px del marcador de mobile.
     impactMobile: {
       kind: 'metrics',
       items: [
-        { value: 12, label: { es: 'destinos', en: 'destinations' } },
-        { value: 3, label: { es: 'planes', en: 'plans' } },
-        { value: 7, label: { es: 'propuestas', en: 'proposals' } },
+        { value: 5, label: { es: 'carpetas', en: 'folders' } },
+        { value: 19, label: { es: 'propuestas', en: 'proposals' } },
+        { value: 0, label: { es: 'dependencias', en: 'dependencies' } },
       ],
     },
     color: 'from-teal-700 to-emerald-900',
     icon: 'MapPin',
     url: 'https://donde-vamos.vercel.app/',
     imageBackground: '/projects/donde-vamos.png',
+    // Capturas del sitio en producción (1440×820, 2026-11-27), sin el aviso de "Instalar la
+    // app". En la segunda los nombres de quienes votaron van difuminados por privacidad.
     previews: [
       {
         src: '/projects/previews/donde-vamos-1.png',
-        title: { es: 'Comparador de destinos', en: 'Destination comparison' },
+        title: { es: 'Carpetas de viaje', en: 'Trip folders' },
         impact: {
           kind: 'metrics',
           items: [
-            { value: 7, label: { es: 'propuestas', en: 'proposals' } },
-            { value: 3, label: { es: 'modos de viaje', en: 'travel modes' } },
-            { value: 30, label: { es: 'días de curva', en: 'days of history' } },
+            { value: 5, label: { es: 'carpetas', en: 'folders' } },
+            { value: 19, label: { es: 'propuestas', en: 'proposals' } },
+            { value: 2, label: { es: 'cotizaciones diarias', en: 'daily rates' } },
           ],
         },
         longDescription: {
-          es: 'Cada plan abre su propia lista, ordenada de más barato a más caro y con el número por persona, porque es lo único que define si alguien se suma al viaje o no. Para le gestión de los viajes siempre es ideal tener los precios actualizados para saber cuánto va a costarnos el viaje, esto nos ahorra tiempo. Incluso tiene la posibilidad también de buscar a través de **Airbnb** los distintos hospedajes de la zona de destino.',
-          en: 'Each plan opens its own list, sorted cheapest first and with the per-person number, because that is the one thing that decides whether someone joins the trip or not. For planning a trip it is always ideal to have up-to-date prices, to know what it is going to cost us: that saves us time. It can even search **Airbnb** for the places to stay around the destination.',
+          es: 'El **inicio** del sitio: cada plan de viaje es una carpeta con sus fechas, cuántas noches dura y cuántas propuestas tiene. Abajo se ve quién va ganando la votación, con las iniciales de quienes votaron, o si hay empate, y el **precio por persona** desde el que sale el viaje. Arriba quedan la fecha de la última actualización y las cotizaciones del dólar oficial y de la nafta, que son las que mueven todos los números.',
+          en: 'The site **home**: each trip plan is a folder with its dates, how many nights it lasts and how many proposals it has. Below, you can see who is winning the vote, with the initials of whoever voted, or whether there is a tie, and the **per-person price** the trip starts at. On top sit the date of the last update and the official dollar and fuel rates, which are what move every number.',
         },
         description: {
-          es: 'Cada plan abre su lista ordenada de más barato a más caro, con el número por persona. Esto para una gestión de viajes con amigos es de gran ayuda porque puede optimizar mucho tiempo de trabajo de búsqueda. Incluso tiene la posibilidad de buscar a través de **Airbnb** también.',
-          en: 'Each plan opens its list sorted cheapest first, with the per-person number. For planning trips with friends this is a big help, because it saves a lot of time spent searching. It can even search through **Airbnb** as well.',
+          es: 'El **inicio** del sitio: cada plan es una carpeta con sus fechas, noches y propuestas, quién va ganando la votación y el **precio por persona** desde el que sale. Arriba, la última actualización y las cotizaciones del dólar y de la nafta.',
+          en: 'The site **home**: each plan is a folder with its dates, nights and proposals, who is winning the vote and the **per-person price** it starts at. On top, the last update and the dollar and fuel rates.',
+        },
+      },
+      {
+        src: '/projects/previews/donde-vamos-2.png',
+        title: { es: 'Votación y presupuesto', en: 'Voting and budget' },
+        // 3 modos = "Lo más barato", "Avión" y "Auto"; 3 rubros = nafta y peajes,
+        // alojamiento, comida y salidas (el desglose de la ficha del destino).
+        impact: {
+          kind: 'metrics',
+          items: [
+            { value: 3, label: { es: 'modos de viaje', en: 'travel modes' } },
+            { value: 30, label: { es: 'días de curva', en: 'days of history' } },
+            { value: 3, label: { es: 'rubros de gasto', en: 'cost categories' } },
+          ],
+        },
+        longDescription: {
+          es: 'Una carpeta abierta, en este caso **Año Nuevo**. Arriba, la votación: cada destino votado con su barra y quiénes lo eligieron (difuminados por privacidad). Para votar alcanza con un nombre, que queda atado al primer dispositivo que lo usa. Abajo, la lista de más barato a más caro, que se recalcula al cambiar cuántos somos o cómo vamos, y la ficha del destino con el **número por persona** bien grande y links a Airbnb y Booking.',
+          en: 'An open folder, in this case **New Year**. On top, the vote: each voted destination with its bar and who picked it (blurred for privacy). To vote, a name is enough, and it stays tied to the first device that uses it. Below, the list from cheapest to most expensive, recalculated when you change how many we are or how we travel, and the destination card with the **per-person number** in big type and links to Airbnb and Booking.',
+        },
+        description: {
+          es: 'Una carpeta abierta: arriba la votación, con un nombre atado al dispositivo, y abajo la lista de más barato a más caro, que se recalcula según cuántos somos y cómo vamos, junto a la ficha con el **número por persona** bien grande.',
+          en: 'An open folder: the vote on top, with a name tied to the device, and below the list from cheapest to most expensive, recalculated by how many we are and how we travel, next to the card with the **per-person number** in big type.',
         },
       },
     ],
