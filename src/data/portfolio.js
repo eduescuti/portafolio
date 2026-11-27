@@ -1015,12 +1015,12 @@ export const projects = [
     year: '2026',
     status: 'live',
     description: {
-      es: 'Página para decidir un viaje entre amigos: cada plan es una **carpeta** con sus propuestas, el **presupuesto por persona** actualizado todos los días y una votación con nombre. Hoy la uso con mi grupo de amigos, pero podría escalar a muchas más personas.',
-      en: 'A page for deciding a trip among friends: each plan is a **folder** with its proposals, the **per-person budget** updated every day and a vote by name. Today I use it with my group of friends, but it could scale to many more people.',
+      es: 'Comparador de **presupuesto por persona** y muestra de **destinos** para decidir un viaje entre amigos. El proyecto está pensado únicamente para uso personal, pero podría escalar e intentar hacerlo para muchas más personas también algún día.',
+      en: '**Per-person budget** comparator and **destination** browser for deciding a trip among friends. The project is meant for personal use only, but it could scale and one day be opened up to a lot more people.',
     },
     longDescription: {
-      es: 'Una página para que un grupo de amigos decida a dónde viajar. Cada plan (Año Nuevo, Semana Santa, Julio / Agosto) es una **carpeta** con sus propias fechas y propuestas, y desde el inicio se ve quién va ganando y desde cuánto sale cada una. Adentro, el **presupuesto por persona** se actualiza todos los días, hay votación con nombre atado al dispositivo y comentarios. Se instala como app y abre aunque haya poca señal. Hoy la uso solo con mi grupo de amigos.',
-      en: 'A page for a group of friends to decide where to travel. Each plan (New Year, Easter, July / August) is a **folder** with its own dates and proposals, and the home screen shows who is winning and how much each one starts at. Inside, the **per-person budget** updates every day, with a vote by name tied to the device and comments. It installs as an app and opens even with poor signal. Today I only use it with my group of friends.',
+      es: 'Una página para que un grupo de amigos decida a dónde viajar mirando el **presupuesto por persona** y pueda organizar incluso también el **destino** de su viaje. El proyecto puede estar pensado para poder escalarlo todavía a más, pero hoy en día únicamente lo utilizo para mi y mi grupo de amigos. Tiene un sistema de votación severless que puede mantenerse según qué dispositivo y qué browser estés usando.',
+      en: 'A page for a group of friends to decide where to travel by looking at the **per-person budget**, and to organise the **destination** of the trip as well. The project could be scaled up further, but today I only use it for me and my group of friends. It has a serverless voting system that carries over depending on which device and which browser you are using.',
     },
     role: {
       es: 'Producto, diseño y desarrollo completo: el front sin framework ni build, el job diario de GitHub Actions y la función serverless de votación sobre Redis.',
@@ -1030,84 +1030,62 @@ export const projects = [
       'Git', 'GitHub', 'Claude Code', 'AI Cursor'],
     highlights: {
       es: [
-        'Carpetas por plan', 'Presupuesto por persona', 'Actualización diaria',
-        'Avión vs. auto', 'Votación con nombre', 'Instalable como app',
+        'Presupuesto por persona', 'Actualización diaria', 'Avión vs. auto',
+        'Curva de 30 días', 'Votación compartida', 'Varios planes de viaje',
         'Sin build ni dependencias', 'UX/UI Design',
       ],
       en: [
-        'Folders per plan', 'Per-person budget', 'Daily updates',
-        'Plane vs. car', 'Vote by name', 'Installable as an app',
+        'Per-person budget', 'Daily updates', 'Plane vs. car',
+        '30-day curve', 'Shared voting', 'Several trip plans',
         'No build, no dependencies', 'UX/UI Design',
       ],
     },
     // Mismo criterio que 'uca-planner': números de escala del proyecto, no de negocio.
-    // Contados sobre public/data/viajes.json del sitio en producción (2026-11-27): 5 planes
-    // con 7 + 4 + 3 + 3 + 2 destinos. El 0 no es un hueco: es el dato. El sitio no tiene un
-    // solo paquete de npm, y por eso entra entero en el plan gratis de Vercel.
+    // El 0 no es un hueco: es el dato. El sitio no tiene un solo paquete de npm, y por eso
+    // entra entero en el plan gratis de Vercel — es la decisión que define al proyecto.
     impact: {
       kind: 'metrics',
       items: [
-        { value: 5, label: { es: 'carpetas de viaje', en: 'trip folders' } },
-        { value: 19, label: { es: 'propuestas', en: 'proposals' } },
-        { value: 0, label: { es: 'dependencias npm', en: 'npm dependencies' } },
+        { value: 12, label: { es: 'destinos comparados', en: 'destinations compared' } },
+        { value: 3, label: { es: 'planes de viaje', en: 'trip plans' } },
+        { value: 7, label: { es: 'propuestas', en: 'proposals' } },
       ],
     },
-    // Etiquetas cortas para las columnas de ~95px del marcador de mobile.
+    // En mobile "destinos comparados" no entra en una columna de ~95px. Las tres etiquetas
+    // cortas dicen lo mismo: el contexto de qué se compara ya lo da el resto de la carta.
     impactMobile: {
       kind: 'metrics',
       items: [
-        { value: 5, label: { es: 'carpetas', en: 'folders' } },
-        { value: 19, label: { es: 'propuestas', en: 'proposals' } },
-        { value: 0, label: { es: 'dependencias', en: 'dependencies' } },
+        { value: 12, label: { es: 'destinos', en: 'destinations' } },
+        { value: 3, label: { es: 'planes', en: 'plans' } },
+        { value: 7, label: { es: 'propuestas', en: 'proposals' } },
       ],
     },
     color: 'from-teal-700 to-emerald-900',
     icon: 'MapPin',
     url: 'https://donde-vamos.vercel.app/',
     imageBackground: '/projects/donde-vamos.png',
-    // Capturas del sitio en producción (1440×820, 2026-11-27), sin el aviso de "Instalar la
-    // app". En la segunda los nombres de quienes votaron van difuminados por privacidad.
+    // Captura del sitio en producción (1440×820, 2026-11-27): una carpeta abierta, con los
+    // nombres de quienes votaron difuminados por privacidad.
     previews: [
       {
         src: '/projects/previews/donde-vamos-1.png',
-        title: { es: 'Carpetas de viaje', en: 'Trip folders' },
+        title: { es: 'Comparador de destinos', en: 'Destination comparison' },
         impact: {
           kind: 'metrics',
           items: [
-            { value: 5, label: { es: 'carpetas', en: 'folders' } },
-            { value: 19, label: { es: 'propuestas', en: 'proposals' } },
-            { value: 2, label: { es: 'cotizaciones diarias', en: 'daily rates' } },
-          ],
-        },
-        longDescription: {
-          es: 'El **inicio** del sitio: cada plan de viaje es una carpeta con sus fechas, cuántas noches dura y cuántas propuestas tiene. Abajo se ve quién va ganando la votación, con las iniciales de quienes votaron, o si hay empate, y el **precio por persona** desde el que sale el viaje. Arriba quedan la fecha de la última actualización y las cotizaciones del dólar oficial y de la nafta, que son las que mueven todos los números.',
-          en: 'The site **home**: each trip plan is a folder with its dates, how many nights it lasts and how many proposals it has. Below, you can see who is winning the vote, with the initials of whoever voted, or whether there is a tie, and the **per-person price** the trip starts at. On top sit the date of the last update and the official dollar and fuel rates, which are what move every number.',
-        },
-        description: {
-          es: 'El **inicio** del sitio: cada plan es una carpeta con sus fechas, noches y propuestas, quién va ganando la votación y el **precio por persona** desde el que sale. Arriba, la última actualización y las cotizaciones del dólar y de la nafta.',
-          en: 'The site **home**: each plan is a folder with its dates, nights and proposals, who is winning the vote and the **per-person price** it starts at. On top, the last update and the dollar and fuel rates.',
-        },
-      },
-      {
-        src: '/projects/previews/donde-vamos-2.png',
-        title: { es: 'Votación y presupuesto', en: 'Voting and budget' },
-        // 3 modos = "Lo más barato", "Avión" y "Auto"; 3 rubros = nafta y peajes,
-        // alojamiento, comida y salidas (el desglose de la ficha del destino).
-        impact: {
-          kind: 'metrics',
-          items: [
+            { value: 7, label: { es: 'propuestas', en: 'proposals' } },
             { value: 3, label: { es: 'modos de viaje', en: 'travel modes' } },
             { value: 30, label: { es: 'días de curva', en: 'days of history' } },
-            { value: 3, label: { es: 'rubros de gasto', en: 'cost categories' } },
           ],
         },
         longDescription: {
-          es: 'Una carpeta abierta, en este caso **Año Nuevo**. Arriba, la votación: cada destino votado con su barra y quiénes lo eligieron (difuminados por privacidad). Para votar alcanza con un nombre, que queda atado al primer dispositivo que lo usa. Abajo, la lista de más barato a más caro, que se recalcula al cambiar cuántos somos o cómo vamos, y la ficha del destino con el **número por persona** bien grande y links a Airbnb y Booking.',
-          en: 'An open folder, in this case **New Year**. On top, the vote: each voted destination with its bar and who picked it (blurred for privacy). To vote, a name is enough, and it stays tied to the first device that uses it. Below, the list from cheapest to most expensive, recalculated when you change how many we are or how we travel, and the destination card with the **per-person number** in big type and links to Airbnb and Booking.',
+          es: 'Cada plan abre su propia lista, ordenada de más barato a más caro y con el número por persona, porque es lo único que define si alguien se suma al viaje o no. Para le gestión de los viajes siempre es ideal tener los precios actualizados para saber cuánto va a costarnos el viaje, esto nos ahorra tiempo. Incluso tiene la posibilidad también de buscar a través de **Airbnb** los distintos hospedajes de la zona de destino.',
+          en: 'Each plan opens its own list, sorted cheapest first and with the per-person number, because that is the one thing that decides whether someone joins the trip or not. For planning a trip it is always ideal to have up-to-date prices, to know what it is going to cost us: that saves us time. It can even search **Airbnb** for the places to stay around the destination.',
         },
         description: {
-          es: 'Una carpeta abierta: arriba la votación, con un nombre atado al dispositivo, y abajo la lista de más barato a más caro, que se recalcula según cuántos somos y cómo vamos, junto a la ficha con el **número por persona** bien grande.',
-          en: 'An open folder: the vote on top, with a name tied to the device, and below the list from cheapest to most expensive, recalculated by how many we are and how we travel, next to the card with the **per-person number** in big type.',
+          es: 'Cada plan abre su lista ordenada de más barato a más caro, con el número por persona. Esto para una gestión de viajes con amigos es de gran ayuda porque puede optimizar mucho tiempo de trabajo de búsqueda. Incluso tiene la posibilidad de buscar a través de **Airbnb** también.',
+          en: 'Each plan opens its list sorted cheapest first, with the per-person number. For planning trips with friends this is a big help, because it saves a lot of time spent searching. It can even search through **Airbnb** as well.',
         },
       },
     ],
