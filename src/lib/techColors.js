@@ -6,6 +6,12 @@ const NEUTRAL_LIGHT = '#CBD5E1'
 
 export const techColors = {
   React: '#61DAFB',
+  'React Native': '#61DAFB',
+  Expo: NEUTRAL_LIGHT,
+  Express: NEUTRAL_LIGHT,
+  Prisma: '#5A67D8',
+  SQLite: '#44A8E0',
+  Firebase: '#FFCA28',
   JavaScript: '#F7DF1E',
   Typescript: '#3178C6',
   'Tailwind CSS': '#38BDF8',

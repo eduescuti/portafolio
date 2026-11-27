@@ -32,7 +32,12 @@ import {
   SiVercel,
   SiGithubactions,
   SiYoutube,
-  SiHostinger
+  SiHostinger,
+  SiExpo,
+  SiExpress,
+  SiPrisma,
+  SiSqlite,
+  SiFirebase
 } from 'react-icons/si'
 // AWS no está en Simple Icons (Amazon lo sacó por su política de marca), así que el
 // único logo disponible en react-icons viene del set de Font Awesome. Cuesta ~2 kB.
@@ -45,6 +50,13 @@ import { FaAws } from 'react-icons/fa'
 // Mapa único de íconos de tecnologías, reutilizable en proyectos y trayectoria.
 export const techIcons = {
   React: SiReact,
+  // React Native no tiene logo propio en Simple Icons: usa el mismo de React.
+  'React Native': SiReact,
+  Expo: SiExpo,
+  Express: SiExpress,
+  Prisma: SiPrisma,
+  SQLite: SiSqlite,
+  Firebase: SiFirebase,
   JavaScript: SiJavascript,
   Typescript: SiTypescript,
   'Tailwind CSS': SiTailwindcss,

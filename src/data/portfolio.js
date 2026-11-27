@@ -562,6 +562,87 @@ export const projects = [
     ],
   },
   {
+    id: 'docapp-go',
+    folder: 'docapp-go',
+    title: { es: 'DocApp Go', en: 'DocApp Go' },
+    subtitle: { es: 'Proyecto universitario UCA', en: 'UCA university project' },
+    // 'epic' = 2 gemas. Va antes que 'uca-planner': mismo nivel, pero es el más reciente.
+    rarity: 'epic',
+    serie: 'UCA',
+    year: '2026',
+    status: 'live',
+    description: {
+      es: 'App móvil universitaria de **turnos médicos multi-hospital**: cruza el plan médico del paciente con los hospitales reales de CABA y le muestra solo lo que puede usar. Tres roles (paciente, profesional y admin), mapa de centros y modo claro y oscuro.',
+      en: 'University mobile app for **multi-hospital medical appointments**: it matches the patient\'s health plan against real Buenos Aires hospitals and shows only what they can use. Three roles (patient, doctor and admin), a map of centers and light and dark mode.',
+    },
+    longDescription: {
+      es: 'Proyecto universitario de Programación de Apps Móviles (UCA). DocApp Go es una app de **gestión de turnos médicos multi-hospital**: cruza la cobertura del paciente con los establecimientos reales de CABA, sacados del registro REFES, y le muestra solo los profesionales y horarios que puede usar. El paciente reserva en cinco pasos, el profesional verifica su matrícula y carga dónde atiende, y el admin gestiona obras sociales e instituciones.',
+      en: 'University project for Mobile App Development (UCA). DocApp Go is a **multi-hospital medical appointment** app: it matches the patient\'s coverage against real Buenos Aires facilities, taken from the national REFES registry, and shows only the doctors and time slots they can use. Patients book in five steps, doctors verify their license and set where they work, and the admin manages health plans and institutions.',
+    },
+    role: {
+      es: 'Desarrollo full stack en un equipo de dos: la app en **React Native + Expo**, la API REST en Express + Prisma y el modelo de datos de 26 tablas.',
+      en: 'Full stack development in a team of two: the app in **React Native + Expo**, the REST API in Express + Prisma and the 26-table data model.',
+    },
+    tech: ['React Native', 'Expo', 'Typescript', 'Node.js', 'Express', 'Prisma', 'SQLite',
+      'Firebase', 'Git', 'GitHub'],
+    highlights: {
+      es: [
+        'Reserva en 5 pasos', 'Cruce por plan médico', 'Mapa de centros',
+        'Roles paciente/profesional/admin', 'Recetas y estudios en PDF', 'Notificaciones push',
+        'Modo claro y oscuro', 'API REST',
+      ],
+      en: [
+        '5-step booking', 'Health plan matching', 'Map of centers',
+        'Patient/doctor/admin roles', 'Prescriptions & PDF results', 'Push notifications',
+        'Light and dark mode', 'REST API',
+      ],
+    },
+    // Mismo criterio que 'uca-planner': números de escala del proyecto, no de negocio.
+    // Verificados contra los repos docapp-go y docapp-go-backend (2026-11-27): 40 archivos
+    // de pantalla en frontend/app (sin los _layout), 71 rutas en backend/src/rutas y 26
+    // modelos en prisma/schema.prisma.
+    impact: {
+      kind: 'metrics',
+      items: [
+        { value: 40, label: { es: 'pantallas', en: 'screens' } },
+        { value: 71, label: { es: 'endpoints REST', en: 'REST endpoints' } },
+        { value: 26, label: { es: 'tablas de datos', en: 'data tables' } },
+      ],
+    },
+    color: 'from-sky-700 to-blue-900',
+    icon: 'HeartPulse',
+    // El repo del frontend y no el del backend: es el que muestra las capturas de la app.
+    url: 'https://github.com/eduescuti/docapp-go',
+    // Portada con el logo de la app, en el mismo formato que la de 'nc-camisetas':
+    // 1200×600, ícono de 300×300 centrado sobre un degradado radial.
+    imageBackground: '/projects/docapp-go.png',
+    // Las dos capturas del README del repo (inicio en modo claro, reserva en modo oscuro),
+    // montadas como celulares sobre un fondo apaisado de 1440×820.
+    previews: [
+      {
+        src: '/projects/previews/docapp-go-1.png',
+        title: { es: 'Inicio y reserva de turno', en: 'Home and booking' },
+        // 54 = archivos .tsx en frontend/src/components.
+        impact: {
+          kind: 'metrics',
+          items: [
+            { value: 5, label: { es: 'pasos de reserva', en: 'booking steps' } },
+            { value: 2, label: { es: 'temas claro/oscuro', en: 'light/dark themes' } },
+            { value: 54, label: { es: 'componentes', en: 'components' } },
+          ],
+        },
+        longDescription: {
+          es: 'A la izquierda, el **inicio del paciente** en modo claro: el próximo turno con el botón para ver cómo llegar, accesos rápidos a recetas, turnos y estudios, y un mapa con las instituciones cercanas, dibujado con MapLibre y OpenFreeMap. A la derecha, la **reserva de un turno** en modo oscuro: fecha, horario, hospital, especialidad y profesional, en ese orden. Cada paso se habilita al completar el anterior y solo aparecen los centros y profesionales que acepta el plan.',
+          en: 'On the left, the **patient home** in light mode: the next appointment with a button to get directions, quick access to prescriptions, appointments and test results, and a map of nearby institutions drawn with MapLibre and OpenFreeMap. On the right, **booking an appointment** in dark mode: date, time, hospital, specialty and doctor, in that order. Each step unlocks once the previous one is done, and only the centers and doctors the plan accepts show up.',
+        },
+        description: {
+          es: 'A la izquierda, el **inicio del paciente** en modo claro: próximo turno, accesos rápidos y mapa de instituciones cercanas. A la derecha, la **reserva de un turno** en modo oscuro: fecha, horario, hospital, especialidad y profesional, y cada paso se habilita al completar el anterior.',
+          en: 'On the left, the **patient home** in light mode: next appointment, quick access and a map of nearby institutions. On the right, **booking an appointment** in dark mode: date, time, hospital, specialty and doctor, and each step unlocks once the previous one is done.',
+        },
+      },
+    ],
+  },
+  {
     id: 'uca-planner',
     folder: 'uca-planner',
     title: { es: 'UCA Planner', en: 'UCA Planner' },
