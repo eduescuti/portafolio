@@ -1,5 +1,5 @@
+import { useEffect, useRef } from 'react'
 import { useForm, ValidationError } from '@formspree/react'
-import { useGoogleReCaptcha } from 'react-google-recaptcha-v3'
 import {
   Mail,
   MapPin,
@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { profile } from '../data/portfolio'
 import { useLanguage } from '../context/LanguageContext'
+import { getRecaptchaToken, loadRecaptcha } from '../lib/recaptcha'
 import { techIcons } from '../lib/techIcons'
 import Reveal from './Reveal'
 
@@ -55,13 +56,28 @@ function ContactLink({ href, icon: Icon, label, value, color, external = false }
 
 export default function Contact() {
   const { t, lang } = useLanguage()
-  const { executeRecaptcha } = useGoogleReCaptcha()
+  const sectionRef = useRef(null)
   const [state, handleSubmit, reset] = useForm(FORM_ID, {
-    data: { 'g-recaptcha-response': executeRecaptcha },
+    data: { 'g-recaptcha-response': getRecaptchaToken },
   })
 
+  // reCAPTCHA se pide un poco antes de que la sección entre en pantalla. Si falla acá no
+  // pasa nada: el envío vuelve a intentarlo.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        loadRecaptcha().catch(() => {})
+      },
+      { rootMargin: '400px 0px' }
+    )
+    observer.observe(sectionRef.current)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section id="contact" className="cv-auto relative overflow-hidden border-t border-white/5">
+    <section ref={sectionRef} id="contact" className="cv-auto relative overflow-hidden border-t border-white/5">
       <div className="section-container">
         <div className="rounded-[2rem] border border-white/[0.08] bg-white/[0.02] p-5 sm:p-8 lg:p-14">
           <Reveal>

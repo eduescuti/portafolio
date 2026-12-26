@@ -11,6 +11,8 @@
  * distintos (72 en JS, 80 en CSS). Ahora sale de --nav-h en index.css.
  */
 
+import { mountDeferredNow } from './deferredMount'
+
 const CORRECTION_THRESHOLD = 4
 
 function readPx(name, fallback) {
@@ -99,7 +101,17 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
+/**
+ * Lenis recuerda el alto de la página y lo actualiza con retraso, pero recorta el destino
+ * contra ese valor. Si las secciones se acaban de montar o de renderizar, sin esto el
+ * scroll frena antes de llegar.
+ */
+function refreshLenisLimit() {
+  window.__lenis?.resize()
+}
+
 function scrollRaw(top, instant) {
+  refreshLenisLimit()
   const lenis = window.__lenis
   if (lenis) {
     lenis.scrollTo(top, instant ? { immediate: true } : { duration: 0.5 })
@@ -123,6 +135,11 @@ function correctAfterSettle(id, wasInterrupted) {
 }
 
 export function scrollToSection(id) {
+  // Las secciones de abajo se montan diferidas: si alguien navega antes, hay que tenerlas
+  // todas en el DOM para que el destino exista y se mida bien.
+  if (id !== 'hero') mountDeferredNow()
+  refreshLenisLimit()
+
   const target = getSectionScrollTop(id)
   if (target == null) return
 

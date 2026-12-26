@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
+import { mountDeferredNow } from '../lib/deferredMount'
 import { scrollToSection } from '../lib/scrollTo'
 
 /**
@@ -49,6 +50,8 @@ export default function SmoothScroll() {
       const href = link.getAttribute('href')
       if (!href || href === '#') return
       const id = href.slice(1)
+      // El destino puede no estar montado todavía (ver DeferredSections).
+      if (!document.getElementById(id)) mountDeferredNow()
       if (!document.getElementById(id)) return
       e.preventDefault()
       scrollToSection(id)
