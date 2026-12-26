@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { clamp01 } from './deckMotion'
 import { heightAt, journeyAt, journeyLength, journeyOffset, pulledPath, settleAt } from './gitGraph'
 import { scrollToY } from './scrollTo'
-import { measureTitle, paintTitle, show } from './stageTitle'
+import { layerWhile, measureTitle, paintTitle, show } from './stageTitle'
 import { OUT_OF_VIEW } from './usePauseAway'
 
 const IDLE_MS = 150
@@ -24,7 +24,7 @@ const rubber = (value, limit) => limit * Math.tanh(value / limit)
  *
  * `refs`: track (la sección alta), stage (la pantalla fija), title, small, years (el número de
  * años, al lado del título chico), intro, chrome,
- * world (lo que se corre de costado), ink (los trazos, recortados hasta donde se dibujó) y
+ * world (lo que se corre de costado), ink (la ventana que descubre los trazos hasta donde se dibujó) y
  * las listas panels, glows y tips.
  */
 export function useGitJourney({ refs, graph, stages, desktop, locale }) {
@@ -59,13 +59,17 @@ export function useGitJourney({ refs, graph, stages, desktop, locale }) {
       }
     }
 
-    const paint = () => {
+    const paint = (still = false) => {
       const { position, camera, front } = journeyAt(state.at, graph, desktop)
       const intro = clamp01(position + 1)
       paintTitle(refs, box.title, state.gather, intro)
       show(root, clamp01((intro - 0.42) / 0.25))
       root.style.transform = `translate3d(${(-camera).toFixed(1)}px,0,0)`
-      ink.current.style.clipPath = `inset(-50px ${(graph.width - front).toFixed(1)}px -50px ${-graph.width}px)`
+      // Una ventana que se corre, con el dibujo adentro corrido al revés: descubre las ramas sin
+      // volver a pintarlas. Con `clip-path` se repintaba todo en cada cuadro.
+      const hiddenPart = (graph.width - front).toFixed(1)
+      ink.current.style.transform = `translate3d(${-hiddenPart}px,0,0)`
+      ink.current.firstElementChild.style.transform = `translate3d(${hiddenPart}px,0,0)`
 
       const worked = years.format(graph.yearsAt(front))
       if (refs.years.current.textContent !== worked) refs.years.current.textContent = worked
@@ -88,7 +92,8 @@ export function useGitJourney({ refs, graph, stages, desktop, locale }) {
         // Con `opacity` sola: lo que no está al frente lo siguen leyendo los lectores de pantalla.
         panel.style.opacity = clamp01(1.12 - distance * 2.24).toFixed(3)
         panel.style.transform = `translate3d(${((i - position) * 90).toFixed(1)}px,0,0)`
-        show(refs.glows.current[i], clamp01(1 - distance) * clamp01((intro - 0.4) * 2))
+        layerWhile(panel, !still && distance < 0.5)
+        show(refs.glows.current[i], clamp01(1 - distance) * clamp01((intro - 0.4) * 2), 'opacity')
       }
       const next = Math.min(count - 1, Math.max(0, Math.round(position)))
       if (next !== state.front) {
@@ -121,7 +126,7 @@ export function useGitJourney({ refs, graph, stages, desktop, locale }) {
       if (still) {
         state.at = goal
       }
-      paint()
+      paint(still)
       // Mientras ocupa la pantalla, la flecha de volver arriba tapa el texto en el teléfono.
       html.toggleAttribute('data-journey-pinned', state.at > 0.4 && bottom > height * 0.9)
       frame = still ? 0 : requestAnimationFrame(tick)

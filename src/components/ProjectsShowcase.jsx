@@ -125,15 +125,13 @@ export default function ProjectsShowcase({
           {projects.map((project, i) => (
             <ProjectPanel
               key={project.id}
-              panelRef={(el) => {
-                refs.panels.current[i] = el
-              }}
+              panels={refs.panels}
               project={project}
               index={i}
               total={count}
               t={t}
               lang={lang}
-              onOpen={() => openRefs[i].current?.()}
+              openRef={openRefs[i]}
               onHover={hover}
             />
           ))}
@@ -150,7 +148,7 @@ export default function ProjectsShowcase({
                 ref={(el) => {
                   refs.cards.current[i] = el
                 }}
-                className={`invisible absolute inset-0 will-change-transform ${
+                className={`invisible absolute inset-0 ${
                   i === current ? '' : 'pointer-events-none'
                 }`}
                 style={{ zIndex: count - i }}
@@ -171,7 +169,7 @@ export default function ProjectsShowcase({
                     refs.shades.current[i] = el
                   }}
                   aria-hidden
-                  className={`pointer-events-none absolute inset-0 bg-navy-950 opacity-0 ${RADIUS}`}
+                  className={`pointer-events-none absolute inset-0 bg-navy-950 invisible ${RADIUS}`}
                 />
               </div>
             ))}

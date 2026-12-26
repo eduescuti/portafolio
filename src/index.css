@@ -1105,6 +1105,19 @@ textarea:autofill {
   stroke-linecap: round;
 }
 
+/* La ventana que descubre las ramas: termina donde va el trazo y a la izquierda le sobra lugar. */
+.git-ink {
+  position: absolute;
+  inset: -50px 0 -50px -100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.git-ink > svg {
+  inset: 50px auto auto 50%;
+  will-change: transform;
+}
+
 /* Las etapas que no están al frente se apagan un poco. */
 .git-stage {
   opacity: 0.4;

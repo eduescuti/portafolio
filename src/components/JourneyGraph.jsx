@@ -147,7 +147,7 @@ export default function JourneyGraph({ stages, experience, t, lang }) {
                   strokeDasharray="2 10"
                 />
               </svg>
-              <div ref={refs.ink} className="absolute inset-0">
+              <div ref={refs.ink} className="git-ink">
                 <svg aria-hidden width={graph.width} height={graph.height}>
                   <Stroke line={graph.trunk} width={graph.stroke * 1.1} />
                   {graph.items.map(({ stage, lines, parallel }, i) => (

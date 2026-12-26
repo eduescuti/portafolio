@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { cardPose, clamp01, offsetOf, positionAt } from './deckMotion'
 import { scrollToY } from './scrollTo'
-import { measureTitle, paintTitle, show } from './stageTitle'
+import { layerWhile, measureTitle, paintTitle, show } from './stageTitle'
 import { OUT_OF_VIEW } from './usePauseAway'
 
 // Sin scrollear durante este rato, una carta a mitad de camino termina de acomodarse sola.
@@ -63,23 +63,23 @@ export function useProjectDeck({ refs, count }) {
       }
     }
 
-    const paint = () => {
+    const paint = (still = false) => {
       paintTitle(refs, box.title, gather, clamp01(position + 1))
 
       for (let i = 0; i < count; i += 1) {
         const pose = cardPose(i, position, box.card, flat)
         const card = refs.cards.current[i]
-        if (pose) {
-          card.style.transform = pose.transform
-          refs.shades.current[i].style.opacity = pose.shade.toFixed(3)
-        }
-        show(card, pose?.opacity ?? 0)
+        if (pose) card.style.transform = pose.transform
+        show(card, pose?.opacity ?? 0, 'transform, opacity')
+        // Se apaga junto con la carta: con `visible` se vería aunque ella esté escondida.
+        show(refs.shades.current[i], pose?.shade ?? 0, 'opacity')
         const distance = Math.abs(i - position)
         const panel = refs.panels.current[i]
         if (show(panel, clamp01(1.12 - distance * 2.24))) {
           panel.style.transform = `translate3d(0,${((i - position) * 70).toFixed(1)}px,0)`
-        }
-        show(refs.glows.current[i], clamp01(1 - distance))
+          layerWhile(panel, !still)
+        } else layerWhile(panel, false)
+        show(refs.glows.current[i], clamp01(1 - distance), 'opacity')
       }
 
       const next = Math.min(count - 1, Math.max(0, Math.round(position)))
@@ -120,7 +120,7 @@ export function useProjectDeck({ refs, count }) {
         position = goal
         flat = flatGoal
       }
-      paint()
+      paint(still)
       // Mientras el mazo ocupa la pantalla, la flecha de volver arriba tapa los botones.
       root.toggleAttribute('data-deck-pinned', position > -0.6 && bottom > height * 0.9)
       frame = still ? 0 : requestAnimationFrame(tick)

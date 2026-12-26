@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, m, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { DECK_PEEK } from '../lib/projectDeck'
@@ -31,7 +31,7 @@ const TILT_SPRING = { stiffness: 150, damping: 18 }
  * —el halo de rareza, el barrido y la inclinación 3D— vive en el hover de escritorio, que
  * ocurre de a una carta por vez.
  */
-export default function ProjectCard({
+export default memo(function ProjectCard({
   project,
   t,
   lang,
@@ -217,4 +217,4 @@ export default function ProjectCard({
       )}
     </>
   )
-}
+})

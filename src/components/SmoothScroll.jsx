@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 import { mountDeferredNow } from '../lib/deferredMount'
 import { scrollToSection } from '../lib/scrollTo'
 

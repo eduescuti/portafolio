@@ -358,7 +358,7 @@ export const projects = [
     color: 'from-blue-600 to-indigo-700',
     icon: 'BarChart3',
     url: 'https://app.anderssonconsultores.com',
-    imageBackground: '/projects/dashboard-ac-preview.png',
+    imageBackground: '/projects/dashboard-ac-preview.webp',
     previews: [
       {
         src: '/projects/previews/preview-ac-dash-1.png',
@@ -745,7 +745,7 @@ export const projects = [
     color: 'from-slate-700 to-blue-900',
     icon: 'Clapperboard',
     url: 'https://latinsco.com',
-    imageBackground: '/projects/latinsco.png',
+    imageBackground: '/projects/latinsco.webp',
     previews: [
       {
         src: '/projects/previews/latinsco-1.png',
@@ -826,7 +826,7 @@ export const projects = [
     url: 'https://nc-camisetas.vercel.app',
     // Portada con el logo de la marca, en el mismo formato que las de 'latinsco' y
     // 'coming-soon' (Uply): 1200×600, ícono de 300×300 centrado sobre un degradado radial.
-    imageBackground: '/projects/nc-camisetas.png',
+    imageBackground: '/projects/nc-camisetas.webp',
     // Captura real del sitio en producción (1440×960, 2026-09-25), con "Liga Argentina"
     // elegida para que se vea el segundo nivel liga → equipo. Va en JPEG y no en PNG porque
     // es casi todo fotografía: 281 kB contra 900 kB.
@@ -913,7 +913,7 @@ export const projects = [
     color: 'from-blue-800 to-black-800',
     icon: 'GraduationCap',
     url: 'https://uca-planner.vercel.app/',
-    imageBackground: '/projects/uca-planner.png',
+    imageBackground: '/projects/uca-planner.webp',
     previews: [
       {
         src: '/projects/previews/uca-planner-1.png',
@@ -1137,7 +1137,7 @@ export const projects = [
     color: 'from-teal-700 to-emerald-900',
     icon: 'MapPin',
     url: 'https://donde-vamos.vercel.app/',
-    imageBackground: '/projects/donde-vamos.png',
+    imageBackground: '/projects/donde-vamos.webp',
     // Captura del sitio en producción (1440×820, 2026-11-27): una carpeta abierta, con los
     // nombres de quienes votaron difuminados por privacidad.
     previews: [
@@ -1214,7 +1214,7 @@ export const projects = [
     },
     color: 'from-blue-800 to-darkblue-600',
     icon: 'Zap',
-    imageBackground: '/projects/app.png',
+    imageBackground: '/projects/app.webp',
   },
 ]
 

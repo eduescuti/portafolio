@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { ExternalLink, RotateCw } from 'lucide-react'
 import { Highlighted } from './DeckCard'
 import TechLogos from './TechLogos'
@@ -7,14 +8,18 @@ import TechLogos from './TechLogos'
  * está hecho. Los números y qué hice van sólo en el dorso, para no repetirlos. Las medidas van
  * en `em`: el tamaño base lo pone `.deck-stage` según el alto y el ancho de la pantalla, así
  * el bloque entero crece o se achica junto.
+ *
+ * `memo`: al pasar de proyecto, en pleno scroll, no hay que volver a armar los diez.
  */
-export default function ProjectPanel({ project, index, total, t, lang, onOpen, onHover, panelRef }) {
+export default memo(function ProjectPanel({ project, index, total, t, lang, openRef, onHover, panels }) {
   const es = lang === 'es'
   const title = t(project.title)
 
   return (
     <div
-      ref={panelRef}
+      ref={(el) => {
+        panels.current[index] = el
+      }}
       className="deck-panel invisible absolute inset-x-0 flex flex-col items-start lg:right-auto lg:w-[30em] lg:justify-center"
     >
       <p className="font-mono text-[0.85em] leading-tight text-accent-light">
@@ -49,7 +54,7 @@ export default function ProjectPanel({ project, index, total, t, lang, onOpen, o
       <div className="mt-[0.9em] flex w-full shrink-0 gap-[0.7em] lg:mt-[1.7em] lg:w-auto">
         <button
           type="button"
-          onClick={onOpen}
+          onClick={() => openRef.current?.()}
           onMouseEnter={() => onHover(true)}
           onMouseLeave={() => onHover(false)}
           className="inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/25 bg-[#2f6ff0] px-5 text-sm font-bold text-white shadow-[0_8px_30px_rgba(47,111,240,0.45)] transition-colors hover:bg-[#3f7dfa] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-light focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 lg:h-12 lg:flex-none lg:px-4 lg:text-[15px] xl:px-6"
@@ -72,4 +77,4 @@ export default function ProjectPanel({ project, index, total, t, lang, onOpen, o
       </div>
     </div>
   )
-}
+})
