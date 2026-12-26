@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
-import { Globe, ArrowUpRight } from 'lucide-react'
+import { Globe } from 'lucide-react'
 import { navLinks } from '../data/portfolio'
 import { useLanguage } from '../context/LanguageContext'
 import { scrollToSection, getNavHeight } from '../lib/scrollTo'
-import { useCoarsePointer } from '../lib/useDeviceCapabilities'
+import { useCoarsePointer, useMediaQuery } from '../lib/useDeviceCapabilities'
 import LanguageHint from './LanguageHint'
+import MobileMenu from './MobileMenu'
 
 // Arriba de todo la barra siempre se ve (mismo umbral que usa el fondo).
 const TOP_THRESHOLD = 40
@@ -15,14 +16,18 @@ const HIDE_BELOW = 160
 // Ruido mínimo de scroll que cuenta como "cambio de dirección" en táctil.
 const DIRECTION_DELTA = 6
 
-function MenuToggle({ open, onClick, label }) {
+function MenuToggle({ open, onClick, label, buttonRef }) {
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={onClick}
-      className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-accent/30 hover:bg-white/10 hover:text-white md:hidden"
+      className={`relative flex h-11 w-11 items-center justify-center rounded-full border transition active:scale-95 md:hidden ${
+        open ? 'border-accent/50 bg-accent/15 text-white' : 'border-white/15 bg-white/5 text-slate-200'
+      }`}
       aria-label={label}
       aria-expanded={open}
+      aria-controls="mobile-menu"
     >
       <span
         className={`absolute left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
@@ -51,6 +56,10 @@ export default function Navbar() {
   const [focusWithin, setFocusWithin] = useState(false)
   // true / false / null = todavía no sabemos dónde está el cursor.
   const pointerNearTop = useRef(null)
+  const toggleRef = useRef(null)
+  // Desde md los links van en la barra: si se agranda la ventana (o se gira la tablet) con
+  // el menú abierto, se cierra; si no, la página quedaría con el scroll bloqueado.
+  const inlineNav = useMediaQuery('(min-width: 768px)')
   // Reactivo a propósito: el modo responsive de DevTools (y enchufar/sacar un
   // mouse) cambia el tipo de puntero en caliente. Leerlo una sola vez al montar
   // dejaba el navbar esperando un hover que en táctil nunca llega.
@@ -136,40 +145,48 @@ export default function Navbar() {
   }, [open])
 
   useEffect(() => {
+    if (inlineNav) setOpen(false)
+  }, [inlineNav])
+
+  useEffect(() => {
+    if (!open) return
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggleRef.current?.focus()
     }
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  }, [open])
 
   const scrollTo = (id) => {
+    if (!open) {
+      scrollToSection(id)
+      return
+    }
     setOpen(false)
-    scrollToSection(id)
+    // Dos frames: el bloqueo de scroll se libera en la limpieza de un efecto, y React no
+    // garantiza que corra antes del primero. Con el body bloqueado el scroll se perdería.
+    requestAnimationFrame(() => requestAnimationFrame(() => scrollToSection(id)))
   }
 
-  const showBarBackground = scrolled || open
+  // Con el menú abierto la barra se funde con él, sin franja.
+  const showBarBackground = scrolled && !open
   // El drawer abierto o el foco por teclado ganan siempre: si no, tabular desde
   // el body mandaría el foco a una barra que está fuera de pantalla.
   const visible = !hidden || open || focusWithin
 
   return (
     <>
-      <div
-        className={`mobile-nav-backdrop fixed inset-0 z-40 bg-navy-950/80 transition-opacity duration-300 ease-out md:hidden ${
-          open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
-        }`}
-        onClick={() => setOpen(false)}
-        aria-hidden={!open}
-      />
-
       {/* Hermano del <header>, no hijo: el header se va de pantalla con
           `-translate-y-full`, y adentro el aviso desaparecería exactamente cuando
           tiene que aparecer. La otra mitad de la condición —estar en el Hero— la
           resuelve el propio aviso: al navbar no le corresponde saber qué sección
           se está mirando. */}
       <LanguageHint navbarHidden={!visible} />
+
+      <MobileMenu open={open} onNavigate={scrollTo} />
 
       <header
         onFocus={(e) => {
@@ -187,13 +204,13 @@ export default function Navbar() {
         }}
         className={`mobile-nav-header fixed inset-x-0 top-0 z-50 md:overflow-visible ${
           showBarBackground
-            ? 'border-b border-white/[0.08] bg-navy-950/90 backdrop-blur-none md:bg-navy-950/70 md:backdrop-blur-md'
+            ? 'border-b border-white/[0.08] bg-navy-950 md:bg-navy-950/70 md:backdrop-blur-md'
             : 'border-b border-transparent bg-transparent'
         } ${
           visible ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-full opacity-0'
-        } ${open ? 'mobile-nav-header--open' : ''}`}
+        }`}
       >
-        <nav className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-10 md:py-7">
+        <nav className="relative mx-auto flex h-[var(--nav-h)] max-w-6xl items-center justify-between px-6 md:h-auto md:px-10 md:py-7">
           <button
             type="button"
             onClick={() => scrollTo('hero')}
@@ -223,7 +240,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={toggleLang}
-              className={`flex items-center gap-1.5 rounded-xl border px-3 py-2 text-sm font-medium transition duration-300 ${
+              className={`flex h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition duration-300 md:h-auto md:rounded-xl md:px-3 md:py-2 ${
                 open
                   ? 'border-accent/30 bg-accent/10 text-white'
                   : 'border-white/10 text-slate-300 hover:border-accent/40 hover:text-white'
@@ -235,6 +252,7 @@ export default function Navbar() {
             </button>
 
             <MenuToggle
+              buttonRef={toggleRef}
               open={open}
               onClick={() => setOpen((prev) => !prev)}
               label={
@@ -249,59 +267,6 @@ export default function Navbar() {
             />
           </div>
         </nav>
-
-        <div
-          className={`mobile-nav-drawer grid overflow-hidden transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
-            open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-          }`}
-          inert={!open ? '' : undefined}
-        >
-          <div className="min-h-0 overflow-hidden">
-            <div className="relative border-t border-white/10 px-6 pb-8 pt-5">
-              <div className="pointer-events-none absolute -right-16 top-0 h-48 w-48 rounded-full bg-accent/15 blur-3xl" />
-
-              <p className="mobile-nav-item mb-5 font-mono text-xs uppercase tracking-widest text-accent">
-                {lang === 'es' ? 'Navegación' : 'Navigation'}
-              </p>
-
-              <ul className="flex flex-col gap-1">
-                {navLinks.map((link, index) => (
-                  <li key={link.id} className={`mobile-nav-item mobile-nav-item--${index + 1}`}>
-                    <button
-                      type="button"
-                      onClick={() => scrollTo(link.id)}
-                      tabIndex={open ? 0 : -1}
-                      className="group flex w-full items-center gap-4 rounded-2xl border border-transparent px-4 py-3.5 text-left transition hover:border-white/10 hover:bg-white/5"
-                    >
-                      <span className="font-mono text-xs text-slate-600 transition group-hover:text-accent">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="flex-1 text-base font-medium text-slate-200 transition group-hover:text-white">
-                        {t(link)}
-                      </span>
-                      <ArrowUpRight
-                        size={16}
-                        className="text-slate-600 opacity-0 transition group-hover:text-accent group-hover:opacity-100"
-                      />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mobile-nav-item mobile-nav-item--cta mt-6 border-t border-white/10 pt-6">
-                <button
-                  type="button"
-                  onClick={() => scrollTo('contact')}
-                  tabIndex={open ? 0 : -1}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:bg-accent-light"
-                >
-                  {lang === 'es' ? 'Contactame' : 'Contact me'}
-                  <ArrowUpRight size={16} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
       </header>
     </>
   )

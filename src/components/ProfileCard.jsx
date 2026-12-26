@@ -250,7 +250,7 @@ export default function ProfileCard() {
           }
         }}
         style={{ visibility: hidden ? 'hidden' : 'visible' }}
-        className="aspect-[3/4] w-60 cursor-pointer rounded-2xl short:w-52 shorter:w-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 lg:w-full lg:max-w-xs short:lg:max-w-[16rem] [perspective:900px]"
+        className="aspect-[3/4] h-full cursor-pointer rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950 lg:h-auto lg:w-full lg:max-w-xs short:lg:w-52 shorter:lg:w-40 [perspective:900px]"
       >
         {/* Capa 1 — balanceo 3D de descubribilidad (una sola vez) */}
         <m.div

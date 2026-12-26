@@ -64,7 +64,9 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative flex min-h-[100svh] items-center overflow-hidden pb-12 pt-20 short:pb-10 lg:pb-8 lg:pt-24"
+      // En mobile el Hero mide exactamente la pantalla visible (svh: con las barras del
+      // navegador puestas) y el contenido se estira hasta llenarla; ver la carta, abajo.
+      className="relative flex min-h-[100svh] items-stretch overflow-hidden pb-12 pt-[calc(var(--nav-h)+1rem)] short:pb-10 short:max-lg:pb-5 shorter:max-lg:pt-[calc(var(--nav-h)+0.5rem)] lg:items-center lg:pb-8 lg:pt-24"
     >
       {/* Blobs aurora locales del hero, encima del fondo global */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
@@ -77,14 +79,17 @@ export default function Hero() {
         En mobile se apila con flex-col en ese orden, alineado a la izquierda como en
         escritorio. En desktop el auto-placement de CSS Grid ubica texto en col1/fila1,
         foto en col2 (spaneando ambas filas) y acciones en col1/fila2 — sin `order`.
-        Las variantes short:/shorter: (por altura de viewport) achican foto y gaps para
-        que el bloque entre completo en teléfonos de pantalla baja.
+        En mobile la carta es la pieza elástica: el texto ocupa lo que necesite (según
+        ancho, idioma y tamaño de letra del teléfono) y ella toma el alto que sobra, así
+        el bloque entra completo sin calcular medidas por modelo.
+        El `py-0!` es necesario: .section-container está fuera de las capas de Tailwind y
+        su padding vertical le ganaba a un `py-0` común, empujando todo 56px hacia abajo.
       */}
       <m.div
         variants={container}
         initial="hidden"
         animate="visible"
-        className="section-container relative flex w-full flex-col items-start gap-6 py-0 text-left short:gap-4 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16"
+        className="section-container relative flex w-full flex-col items-start justify-center gap-5 text-left max-lg:py-0! short:gap-4 shorter:max-lg:gap-3 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16"
       >
         <m.div style={{ y: textY }} className="flex flex-col items-start">
           <m.p
@@ -119,7 +124,7 @@ export default function Hero() {
           {/* Dos chips independientes: si no entran en una línea, envuelven prolijo. */}
           <m.div
             variants={item}
-            className="flex max-w-full flex-wrap items-center justify-start gap-2"
+            className="flex max-w-full flex-wrap items-center justify-start gap-2 tiny:max-lg:hidden"
           >
             <StatusChip dot>{t(profile.phrase)}</StatusChip>
             <StatusChip icon={MapPin}>{t(profile.location)}</StatusChip>
@@ -133,20 +138,26 @@ export default function Hero() {
         <m.div
           variants={item}
           style={{ y: photoY }}
-          className="flex justify-start lg:row-span-2 lg:justify-end lg:self-center"
+          className="flex max-h-[24rem] w-full flex-1 justify-start lg:row-span-2 lg:max-h-none lg:w-auto lg:justify-end lg:self-center"
         >
           {/* La columna existe solo para colgarle la pista debajo de la carta. En
               desktop se disuelve con `contents`: la carta vuelve a ser hija directa del
               flex y el layout queda idéntico al de antes. */}
-          <div className="flex flex-col items-start lg:contents">
-            <ProfileCard />
+          <div className="flex w-full flex-col items-start lg:contents">
+            {/* El hueco elástico. La carta va en una capa absoluta para medir su alto contra
+                este espacio ya resuelto: un `h-full` directo no tiene de dónde tomarlo. */}
+            <div className="relative min-h-36 w-full flex-1 lg:contents">
+              <div className="absolute inset-0 lg:contents">
+                <ProfileCard />
+              </div>
+            </div>
 
             {/* Pista de descubribilidad, debajo de la carta. Solo mobile: en desktop se
                 descubre sola con el hover. `aria-hidden` porque la carta ya trae su
                 propio aria-label y aria-haspopup — repetirlo ensucia el lector. */}
             <p
               aria-hidden
-              className="mt-3 flex items-center gap-1.5 font-mono text-[11px] text-slate-400 lg:hidden"
+              className="mt-3 flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-slate-400 lg:hidden"
             >
               <MousePointerClick size={13} className="animate-pulse-soft text-accent" />
               {lang === 'es' ? 'Tocá mi carta' : 'Tap my card'}
