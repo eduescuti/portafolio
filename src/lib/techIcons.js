@@ -1,4 +1,6 @@
 import {
+  SiCplusplus,
+  SiIntellijidea,
   SiReact,
   SiJavascript,
   SiTypescript,
@@ -37,11 +39,20 @@ import {
   SiExpress,
   SiPrisma,
   SiSqlite,
-  SiFirebase
+  SiFirebase,
+  SiKubernetes,
+  SiVirtualbox,
+  SiLinux,
+  SiGooglesheets,
+  SiGoogleappsscript,
+  SiGmail,
+  SiSidekiq
 } from 'react-icons/si'
 // AWS no está en Simple Icons (Amazon lo sacó por su política de marca), así que el
 // único logo disponible en react-icons viene del set de Font Awesome. Cuesta ~2 kB.
-import { FaAws } from 'react-icons/fa'
+import { FaAws, FaJava } from 'react-icons/fa'
+import EasypanelIcon from '../components/EasypanelIcon'
+import SmalltalkIcon from '../components/SmalltalkIcon'
 
 // Sin ícono a propósito: SiComposer pesa 39 kB él solo (el logo es una ilustración
 // completa, no un glifo) y engordaba el bundle un 9% por un chip. Sin ícono, TechRow
@@ -64,6 +75,10 @@ export const techIcons = {
   'HTML / CSS': SiHtml5,
   'HTML/CSS': SiHtml5,
   Python: SiPython,
+  Java: FaJava,
+  Smalltalk: SmalltalkIcon,
+  'C++': SiCplusplus,
+  'IntelliJ IDEA': SiIntellijidea,
   Redis: SiRedis,
   PHP: SiPhp,
   Flask: SiFlask,
@@ -91,5 +106,13 @@ export const techIcons = {
   Vercel: SiVercel,
   'GitHub Actions': SiGithubactions,
   YouTube: SiYoutube,
-  Hostinger: SiHostinger
+  Hostinger: SiHostinger,
+  Linux: SiLinux,
+  Kubernetes: SiKubernetes,
+  VirtualBox: SiVirtualbox,
+  Easypanel: EasypanelIcon,
+  Sidekiq: SiSidekiq,
+  'Google Sheets': SiGooglesheets,
+  'Apps Script': SiGoogleappsscript,
+  Gmail: SiGmail
 }

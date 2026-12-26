@@ -37,7 +37,8 @@ export const profile = {
     en: '/cv-eduardo-escuti-en.pdf',
   },
   // Fecha ancla para calcular "años trabajando" de forma automática (no editar el número a mano).
-  experienceStart: '2024-06',
+  // Es el mes del primer trabajo (Alexandria).
+  experienceStart: '2025-01',
   intro: {
     es: 'Estudiante avanzado de Ingeniería en Informática (UCA) y Full Stack Developer en Andersson Consultores. Combino frameworks modernos, bases de datos y automatización para llevar productos de la idea a producción.',
     en: 'Advanced Software Engineering student (UCA) and Full Stack Developer at Andersson Consultores. I combine modern frameworks, databases and automation to take products from idea to production.',
@@ -125,7 +126,7 @@ export const education = [
   },
   {
     institution: { es: 'Universidad de Buenos Aires', en: 'University of Buenos Aires (UBA)' },
-    degree: { es: 'Ingeniería en Informática (sin finalizar)', en: 'Software Engineering (not completed)' },
+    degree: { es: 'Ingeniería en Informática', en: 'Software Engineering' },
     period: { es: 'Mar 2018 — Dic 2022', en: 'Mar 2018 — Dec 2022' },
   },
   {
@@ -135,13 +136,71 @@ export const education = [
   },
 ]
 
-// Línea de tiempo unificada: experiencia laboral + educación, ordenada de más reciente a más antigua.
-// `sort` = año.mes de inicio (para ordenar). Highlights acotados a 1–2 líneas cortas.
+// Trayectoria: laburos y estudios, de lo primero a hoy, dibujados como ramas de Git.
+// - `period`: "desde — hasta". Las dos puntas salen como fechas del dibujo.
+// - `from` / `to` (año-mes): las mismas fechas para calcular. Sin `to`, sigue hasta hoy y la
+//   rama queda abierta en vez de volver a la principal.
+// - `work`: es un trabajo. Los años de experiencia de la línea empiezan a contar en el primero.
+// - `note`: aclaración chica al lado del período.
+// - `branches`: el stack agrupado. Cada grupo es una rama y cada tecnología un commit; todas
+//   necesitan logo (ver techIcons) y entran hasta 4 ramas de 5. Cada tecnología va una sola
+//   vez, en la etapa donde empezó a usarla.
 export const timeline = [
   {
+    id: 'uba',
+    from: '2018-03',
+    to: '2022-12',
+    color: '#ffb66b',
+    title: { es: 'Ingeniería en Informática', en: 'Software Engineering' },
+    place: { es: 'Universidad de Buenos Aires (UBA)', en: 'University of Buenos Aires (UBA)' },
+    period: { es: 'Mar 2018 — Dic 2022', en: 'Mar 2018 — Dec 2022' },
+    note: { es: 'sin finalizar', en: 'not completed' },
+    branches: [
+      { name: { es: 'lenguajes', en: 'languages' }, tech: ['Java', 'Smalltalk', 'C++'] },
+      { name: { es: 'más lenguajes', en: 'more languages' }, tech: ['Python', 'JavaScript'] },
+      { name: { es: 'entorno', en: 'environment' }, tech: ['Linux', 'IntelliJ IDEA'] },
+      { name: { es: 'versionado', en: 'version control' }, tech: ['Git', 'GitHub'] },
+    ],
+  },
+  {
+    id: 'uca',
+    from: '2023-03',
+    color: '#5cd6ff',
+    title: { es: 'Ingeniería en Informática', en: 'Software Engineering' },
+    place: { es: 'Universidad Católica Argentina (UCA)', en: 'Argentina Catholic University (UCA)' },
+    period: { es: 'Mar 2023 — Actualidad', en: 'Mar 2023 — Present' },
+    // Rótulo de la rama cuando sigue abierta al lado de las que vienen después.
+    parallel: { es: 'UCA, en curso', en: 'UCA, ongoing' },
+    branches: [
+      { name: { es: 'frontend', en: 'frontend' }, tech: ['React Native', 'Expo', 'Typescript', 'HTML / CSS'] },
+      { name: { es: 'backend', en: 'backend' }, tech: ['Node.js', 'Express', 'Prisma', 'Flask'] },
+      { name: { es: 'datos', en: 'data' }, tech: ['MySQL', 'SQLite', 'Firebase'] },
+      { name: { es: 'infraestructura', en: 'infrastructure' }, tech: ['Kubernetes', 'VirtualBox', 'XAMPP', 'AWS'] },
+    ],
+  },
+  {
+    id: 'alexandria',
+    work: true,
+    from: '2025-01',
+    to: '2025-06',
+    color: '#b79bff',
+    title: { es: 'Desarrollador Web', en: 'Web Developer' },
+    place: 'Alexandria Solutions',
+    period: { es: 'Ene 2025 — Jun 2025', en: 'Jan 2025 — Jun 2025' },
+    highlights: {
+      es: ['Sistema de turnos con Laravel + Filament, containerizado con Docker.'],
+      en: ['Appointment system with Laravel + Filament, containerized with Docker.'],
+    },
+    branches: [
+      { name: { es: 'sistema', en: 'system' }, tech: ['Laravel', 'Filament', 'PHP'] },
+      { name: { es: 'herramientas', en: 'tools' }, tech: ['Docker', 'phpMyAdmin', 'AI Cursor'] },
+    ],
+  },
+  {
     id: 'andersson',
-    type: 'work',
-    sort: 2025.04,
+    work: true,
+    from: '2025-04',
+    color: '#5b96ff',
     title: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' },
     place: 'Andersson Consultores',
     period: { es: 'Abr 2025 — Actualidad', en: 'Apr 2025 — Present' },
@@ -155,46 +214,12 @@ export const timeline = [
         'Automations with Edge Functions, crons and n8n workflows.',
       ],
     },
-    // El stack de cada trabajo se dibuja como una tira en movimiento (TechRow), no como
-    // una lista: con 4 chips no da la vuelta y queda un hueco. Sólo tecnologías con logo
-    // propio — TechRow filtra lo que no lo tenga, así que "APIs", "Webhooks" o
-    // "Email Marketing" no entrarían igual: eso se cuenta en los highlights.
-    tech: [
-      'React', 'Supabase', 'PostgreSQL', 'Redis', 'n8n', 'Brevo',
-      'JWT', 'Chatwoot', 'Claude Code', 'AI Cursor', 'Git', 'GitHub',
-      'Whatsapp', 'JavaScript', 'Typescript', 'Docker', 'HTML / CSS'
+    branches: [
+      { name: { es: 'full stack', en: 'full stack' }, tech: ['React', 'Supabase', 'PostgreSQL', 'Redis', 'JWT'] },
+      { name: { es: 'automatización', en: 'automation' }, tech: ['n8n', 'Brevo', 'Chatwoot', 'Whatsapp'] },
+      { name: { es: 'google', en: 'google' }, tech: ['Google Sheets', 'Gmail', 'Apps Script'] },
+      { name: { es: 'herramientas', en: 'tools' }, tech: ['Easypanel', 'Sidekiq', 'Claude Code'] },
     ],
-  },
-  {
-    id: 'alexandria',
-    type: 'work',
-    sort: 2025.01,
-    title: { es: 'Desarrollador Web', en: 'Web Developer' },
-    place: 'Alexandria Solutions',
-    period: { es: 'Ene 2025 — Jun 2025', en: 'Jan 2025 — Jun 2025' },
-    highlights: {
-      es: ['Sistema de turnos con Laravel + Filament, containerizado con Docker.'],
-      en: ['Appointment system with Laravel + Filament, containerized with Docker.'],
-    },
-    // 'Composer' quedó afuera: su logo son 39 kB de SVG, no vale un chip (ver techIcons).
-    tech: ['Laravel', 'Filament', 'PHP', 'MySQL', 'Docker', 'phpMyAdmin',
-      'Git', 'GitHub', 'AI Cursor'],
-  },
-  {
-    id: 'uca',
-    type: 'education',
-    sort: 2023.03,
-    title: { es: 'Ingeniería en Informática', en: 'Software Engineering' },
-    place: { es: 'Universidad Católica Argentina (UCA)', en: 'Argentina Catholic University (UCA)' },
-    period: { es: 'Mar 2023 — Actualidad', en: 'Mar 2023 — Present' },
-  },
-  {
-    id: 'uba',
-    type: 'education',
-    sort: 2018.03,
-    title: { es: 'Ingeniería en Informática (sin finalizar)', en: 'Software Engineering (not completed)' },
-    place: { es: 'Universidad de Buenos Aires (UBA)', en: 'University of Buenos Aires (UBA)' },
-    period: { es: 'Mar 2018 — Dic 2022', en: 'Mar 2018 — Dec 2022' },
   },
 ]
 
@@ -208,11 +233,14 @@ export const timeline = [
  * - `serie` / `year`: contexto de la colección. YA NO se dibujan en el dorso —ese lugar lo
  *   ocupan ahora los números— pero se conservan porque son lo que ordena el mazo como
  *   colección y porque el frente sigue mostrando `subtitle`.
+ * - `glow`: color con el que se tiñe el fondo mientras el proyecto está al frente del mazo.
  * - `status`: 'live' no dibuja nada; 'wip' dibuja el chip "En desarrollo".
  *
  * Textos. Los mismos cuatro campos valen para el proyecto y para cada preview, y una
  * preview que no los trae hereda los del proyecto (ver `resolveBack` en `DeckCard`):
  *
+ * - `summary`: qué es el proyecto, en una frase. Es lo único que se lee fuera de la carta; todo
+ *   lo demás está en el dorso.
  * - `description`: 4-5 renglones cortos. La usa el dorso en MOBILE, donde no entra más.
  *   Es la versión acotada de `longDescription`, no un resumen de otra cosa.
  * - `longDescription`: el texto completo. La usa el dorso en DESKTOP, que además scrollea
@@ -258,6 +286,7 @@ export const timeline = [
 export const projects = [
   {
     id: 'dashboard-ac',
+    glow: '#ff6a2a',
     folder: 'AnderssonConsultores/Dashboard',
     title: { es: 'Dashboard Analítico AC', en: 'AC Analytics Dashboard' },
     subtitle: { es: 'Andersson Consultores', en: 'Andersson Consultores' },
@@ -265,6 +294,10 @@ export const projects = [
     serie: 'Andersson Consultores',
     year: '2025',
     status: 'live',
+    summary: {
+      es: 'Panel web donde las clínicas siguen sus campañas de email y encuestas, con accesos de administrador y cliente.',
+      en: 'Web panel where clinics follow their email campaigns and surveys, with admin and client access.',
+    },
     description: {
       es: 'Panel para clientes médicos con roles admin y cliente sobre Supabase: métricas de **email marketing**, funnels de encuestas y carga por CSV. Es el lugar donde se conectan las **Edge Functions** y el **CRM**.',
       en: 'Panel for medical clients with admin and client roles on Supabase: **email marketing** metrics, survey funnels and CSV upload. It is where the **Edge Functions** and the **CRM** connect.',
@@ -381,6 +414,7 @@ export const projects = [
   },
   {
     id: 'edge-functions',
+    glow: '#3ecf8e',
     folder: 'AnderssonConsultores/Edge Functions',
     title: { es: 'Edge Functions & Automatizaciones', en: 'Edge Functions & Automations' },
     subtitle: { es: 'Andersson Consultores', en: 'Andersson Consultores' },
@@ -388,6 +422,10 @@ export const projects = [
     serie: 'Andersson Consultores',
     year: '2025',
     status: 'live',
+    summary: {
+      es: 'Las funciones que envían los emails, registran las encuestas y arman cada día la cola de envíos de las clínicas.',
+      en: "The functions that send the emails, register the surveys and build the clinics' send queue every day.",
+    },
     description: {
       es: 'Supabase es la base que conecta el **Dashboard Analítico** con el **CRM de WhatsApp**: funciones serverless para emails, encuestas y webhooks de Brevo, más crons que arman cada día la cola de envíos.',
       en: 'Supabase is the database connecting the Analytics Dashboard with the WhatsApp CRM: serverless functions for emails, surveys and Brevo webhooks, plus crons that build the daily send queue.',
@@ -480,6 +518,7 @@ export const projects = [
   },
   {
     id: 'crm-whapp',
+    glow: '#25d366',
     folder: 'AnderssonConsultores/CRM',
     title: { es: 'CRM WhatsApp', en: 'WhatsApp CRM' },
     subtitle: { es: 'Andersson Consultores', en: 'Andersson Consultores' },
@@ -487,6 +526,10 @@ export const projects = [
     serie: 'Andersson Consultores',
     year: '2025',
     status: 'live',
+    summary: {
+      es: 'CRM para que los clientes manejen sus conversaciones de WhatsApp sin perder el hilo, con bots y **Agentes de IA**.',
+      en: 'CRM for clients to handle their WhatsApp conversations without losing track, with bots and **AI Agents**.',
+    },
     description: {
       es: 'CRM para manejar las conversaciones de WhatsApp sin perder el hilo, con bots y **Agentes de IA** que sacan trabajo de encima. Backend en Supabase y frontend sobre Chatwoot, unidos con webhooks y crons de n8n.',
       en: 'CRM to handle WhatsApp conversations without losing track, with bots and **AI Agents** that take work off your hands. Supabase backend and Chatwoot frontend, joined by n8n webhooks and crons.',
@@ -563,6 +606,7 @@ export const projects = [
   },
   {
     id: 'docapp-go',
+    glow: '#1aa7ec',
     folder: 'docapp-go',
     title: { es: 'DocApp Go', en: 'DocApp Go' },
     subtitle: { es: 'Proyecto universitario UCA', en: 'UCA university project' },
@@ -571,6 +615,10 @@ export const projects = [
     serie: 'UCA',
     year: '2026',
     status: 'live',
+    summary: {
+      es: 'App móvil de turnos médicos que muestra sólo los hospitales de CABA que cubre el plan de cada paciente.',
+      en: "Mobile app for medical appointments that shows only the Buenos Aires hospitals each patient's plan covers.",
+    },
     description: {
       es: 'App móvil universitaria de **turnos médicos multi-hospital**: cruza el plan médico del paciente con los hospitales reales de CABA y le muestra solo lo que puede usar. Tres roles (paciente, profesional y admin), mapa de centros y modo claro y oscuro.',
       en: 'University mobile app for **multi-hospital medical appointments**: it matches the patient\'s health plan against real Buenos Aires hospitals and shows only what they can use. Three roles (patient, doctor and admin), a map of centers and light and dark mode.',
@@ -644,6 +692,7 @@ export const projects = [
   },
   {
     id: 'latinsco',
+    glow: '#8b8bd8',
     folder: 'latinsco',
     title: { es: 'Web del Canal', en: 'Channel Website' },
     subtitle: { es: 'LATINSCO', en: 'LATINSCO' },
@@ -651,6 +700,10 @@ export const projects = [
     serie: 'LATINSCO',
     year: '2026',
     status: 'live',
+    summary: {
+      es: 'Sitio de un canal sobre emprendedores de LATAM, armado como un catálogo de streaming.',
+      en: 'Site for a channel about LATAM founders, built as a streaming catalogue.',
+    },
     description: {
       es: 'Sitio por encargo para **LATINSCO**, un canal sobre emprendedores de LATAM, armado como un catálogo de streaming: cuatro series en carriles y un único modal de video. Mejoras de frontend con buenos diseños UX/UI para mejor experiencia de usuario.',
       en: 'Commissioned site for **LATINSCO**, a channel about LATAM founders, built as a streaming catalogue: four series in rails and a single video modal. Frontend work with solid UX/UI design for a better user experience.',
@@ -718,6 +771,7 @@ export const projects = [
   },
   {
     id: 'nc-camisetas',
+    glow: '#4f8cff',
     folder: 'nc-camisetas',
     title: { es: 'Catálogo de Camisetas', en: 'Jersey Catalogue' },
     subtitle: { es: 'NC Camisetas', en: 'NC Camisetas' },
@@ -726,6 +780,10 @@ export const projects = [
     serie: 'NC Camisetas',
     year: '2026',
     status: 'live',
+    summary: {
+      es: 'Catálogo de ropa de fútbol: elegís una prenda y se abre **WhatsApp** con el mensaje ya armado.',
+      en: 'Football-apparel catalogue: pick a garment and **WhatsApp** opens with the message already written.',
+    },
     description: {
       es: 'Catálogo web para **NC Camisetas**, un emprendimiento argentino de ropa de fútbol: explorás por liga y equipo, elegís una prenda y con un toque abrís **WhatsApp** con el mensaje ya armado. Es una vitrina, no un e-commerce: sin carrito, sin login y sin backend.',
       en: 'Web catalogue for **NC Camisetas**, an Argentine football-apparel business: browse by league and team, pick a garment and open **WhatsApp** with the message already written in one tap. A showcase, not an e-commerce: no cart, no login and no backend.',
@@ -804,6 +862,7 @@ export const projects = [
   },
   {
     id: 'uca-planner',
+    glow: '#4b5bff',
     folder: 'uca-planner',
     title: { es: 'UCA Planner', en: 'UCA Planner' },
     subtitle: { es: 'Proyecto universitario UCA', en: 'UCA university project' },
@@ -812,6 +871,10 @@ export const projects = [
     serie: 'UCA',
     year: '2024',
     status: 'live',
+    summary: {
+      es: 'Organizador de horarios para armar la semana de cursada y ver las superposiciones antes de inscribirse.',
+      en: 'Schedule organizer to build your week of classes and spot conflicts before enrolling.',
+    },
     description: {
       es: 'Un **organizador de horarios** que surgió en la universidad y hoy está en producción. Permite armar la semana en una grilla visual y ver las superposiciones antes de inscribirse. Backend en TiDB usando MySQL, con **roles admin/alumno**, control de cupos y validaciones en tiempo real.',
       en: 'A **schedule organizer** that started at university and now is running in production. It lets students build their weekly schedule using a visual timetable and detect conflicts before enrolling. The backend is built with TiDB, MySQL and includes admin/student roles, capacity management, and real-time validation.',
@@ -899,6 +962,7 @@ export const projects = [
   },
   {
     id: 'estetica-app',
+    glow: '#ffc21a',
     folder: 'estetica-app',
     title: { es: 'Sistema de Turnos', en: 'Appointment System' },
     subtitle: { es: 'Alexandria Solutions', en: 'Alexandria Solutions' },
@@ -906,6 +970,10 @@ export const projects = [
     serie: 'Alexandria Solutions',
     year: '2025',
     status: 'live',
+    summary: {
+      es: 'Plataforma de turnos para centros de estética, con un panel de administración y otro para el cliente.',
+      en: 'Appointment platform for beauty centers, with one panel for administration and one for the client.',
+    },
     description: {
       es: '**Plataforma de turnos** para centros de estética con dos paneles Filament separados, uno de administración y otro de cliente. Cubre servicios, empleados, estados del turno y cobros, sobre Laravel y Filament con Docker. ',
       en: '**Appointment platform** for beauty centers with two separate Filament panels, one for administration and one for the client. It covers services, employees, appointment statuses and charges, on Laravel and Filament with Docker. ',
@@ -1007,6 +1075,7 @@ export const projects = [
   },
   {
     id: 'donde-vamos',
+    glow: '#4fa79a',
     folder: 'donde-vamos',
     title: { es: '¿Dónde vamos?', en: '¿Dónde vamos?' },
     subtitle: { es: 'Proyecto personal', en: 'Personal project' },
@@ -1014,6 +1083,10 @@ export const projects = [
     serie: { es: 'Proyecto propio', en: 'Personal project' },
     year: '2026',
     status: 'live',
+    summary: {
+      es: 'Comparador de destinos y de presupuesto por persona para decidir un viaje entre amigos.',
+      en: 'Comparator of destinations and per-person budgets for deciding a trip among friends.',
+    },
     description: {
       es: 'Comparador de **presupuesto por persona** y muestra de **destinos** para decidir un viaje entre amigos. El proyecto está pensado únicamente para uso personal, pero podría escalar e intentar hacerlo para muchas más personas también algún día.',
       en: '**Per-person budget** comparator and **destination** browser for deciding a trip among friends. The project is meant for personal use only, but it could scale and one day be opened up to a lot more people.',
@@ -1092,6 +1165,7 @@ export const projects = [
   },
   {
     id: 'coming-soon',
+    glow: '#a78bfa',
     folder: '...',
     title: { es: 'Próximamente...', en: 'Coming soon...' },
     subtitle: { es: 'Desarrollando algo propio', en: 'Developing something on my own' },
@@ -1101,6 +1175,10 @@ export const projects = [
     serie: { es: 'Proyecto propio', en: 'Personal project' },
     year: '2026',
     status: 'wip',
+    summary: {
+      es: 'App web propia con **Agentes de IA** integrados en el flujo de trabajo, pensada para escalar a móvil.',
+      en: 'My own web app with **AI Agents** integrated into the workflow, designed to scale to mobile.',
+    },
     description: {
       es: 'Proyecto propio, todavía en desarrollo: una app web con **Agentes de IA** integrados en el flujo de trabajo, pensada para escalar a móvil. Es el primer producto que llevo de punta a punta por mi cuenta. ¿Qué resuelve? Intentaría resolver uno de los problemas más grandes de todo el mundo...',
       en: 'My own project, still in development: a web app with **AI Agents** integrated into the workflow, designed to scale to mobile. It is the first product I am taking end to end on my own. What problem does it solve? It aims to tackle one of the world\'s biggest challenges... ',
@@ -1130,7 +1208,7 @@ export const projects = [
       kind: 'metrics', // ACORDARSE DE ELIMINAR LAS DEPENDENCIAS QUE TENIA EL KIND DE 'pending' PARA QUE NO HAYA CODIGO MUERTO
       items: [
         { value: 99, label: { es: 'creatividad', en: 'creativity' } },
-        { value: 99, label: { es: 'inpacto', en: 'inpact' } },
+        { value: 99, label: { es: 'impacto', en: 'impact' } },
         { value: 99, label: { es: 'pasión', en: 'passion' } },
       ],
     },

@@ -19,6 +19,10 @@ export const techColors = {
   'HTML / CSS': '#E34F26',
   'HTML/CSS': '#E34F26',
   Python: '#3776AB',
+  Java: '#F89820',
+  Smalltalk: '#7CC4FF',
+  'C++': '#5C9FE0',
+  'IntelliJ IDEA': '#FE5A7C',
   Redis: '#FF4438',
   PHP: '#777BB4',
   Flask: NEUTRAL_LIGHT,
@@ -48,5 +52,13 @@ export const techColors = {
   Vercel: NEUTRAL_LIGHT,
   'GitHub Actions': '#2088FF',
   YouTube: '#FF0000',
-  Hostinger: '#673DE6'
+  Hostinger: '#673DE6',
+  Linux: '#FCC624',
+  Kubernetes: '#326CE5',
+  VirtualBox: '#4F9BD9',
+  Easypanel: '#10B981',
+  Sidekiq: '#E0474C',
+  'Google Sheets': '#34A853',
+  'Apps Script': '#4285F4',
+  Gmail: '#EA4335'
 }

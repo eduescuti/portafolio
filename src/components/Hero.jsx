@@ -7,11 +7,14 @@ import {
   MapPin,
   MousePointerClick,
 } from 'lucide-react'
-import { m, useScroll, useTransform, useReducedMotion } from 'framer-motion'
+import { m, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { profile } from '../data/portfolio'
 import { useLanguage } from '../context/LanguageContext'
 import { useCoarsePointer } from '../lib/useDeviceCapabilities'
+import { useHeroParallax } from '../lib/useHeroParallax'
+import { usePauseAway } from '../lib/usePauseAway'
+import { useSplashOpen } from '../lib/splash'
 import HeroScene from './HeroScene'
 import MagneticButton from './MagneticButton'
 import ProfileCard from './ProfileCard'
@@ -40,20 +43,15 @@ export default function Hero() {
   const { t, lang } = useLanguage()
   const reduce = useReducedMotion()
   const coarse = useCoarsePointer()
+  const open = useSplashOpen()
   const sectionRef = useRef(null)
   const contentRef = useRef(null)
   const photoRef = useRef(null)
 
   // El parallax por scroll cae en el hilo principal (más aún con Lenis en desktop).
   // En mobile lo neutralizamos: el scroll táctil se siente mucho más fluido sin él.
-  const disableParallax = reduce || coarse
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  })
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, disableParallax ? 0 : 80])
-  const textY = useTransform(scrollYProgress, [0, 1], [0, disableParallax ? 0 : 40])
+  const { photoY, textY } = useHeroParallax(sectionRef, reduce || coarse)
+  usePauseAway(sectionRef)
 
   const [firstName, ...rest] = profile.name.split(' ')
   const lastName = rest.join(' ')
@@ -75,8 +73,8 @@ export default function Hero() {
     >
       {/* Blobs aurora locales del hero, encima del fondo global */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-        <div className="animate-aurora absolute -right-24 -top-24 h-[520px] w-[520px] rounded-full bg-accent/20 blur-2xl md:blur-3xl" />
-        <div className="animate-aurora-2 absolute -bottom-40 -left-24 h-[460px] w-[460px] rounded-full bg-indigo-500/15 blur-2xl md:blur-3xl" />
+        <div className="animate-aurora absolute -right-24 -top-24 h-[520px] w-[520px] aurora-blob [--blob:var(--color-accent)] [--blob-a:20%]" />
+        <div className="animate-aurora-2 absolute -bottom-40 -left-24 h-[460px] w-[460px] aurora-blob [--blob:var(--color-indigo-500)] [--blob-a:15%]" />
       </div>
 
       <HeroScene contentRef={contentRef} anchorRef={photoRef} />
@@ -96,7 +94,7 @@ export default function Hero() {
         ref={contentRef}
         variants={container}
         initial="hidden"
-        animate="visible"
+        animate={open ? 'visible' : 'hidden'}
         className="section-container relative flex w-full flex-col items-start justify-center gap-5 text-left max-lg:py-0! short:gap-4 shorter:max-lg:gap-3 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16"
       >
         <m.div style={{ y: textY }} className="over-particles flex flex-col items-start">
@@ -216,7 +214,7 @@ export default function Hero() {
       <m.a
         href="#projects"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        animate={{ opacity: open ? 1 : 0 }}
         transition={{ delay: 1 }}
         className="absolute bottom-[calc(1rem+var(--browser-bars))] left-1/2 -translate-x-1/2 text-white drop-shadow-[0_1px_6px_rgba(7,15,29,0.9)] transition-colors hover:text-accent-light short:hidden lg:bottom-8"
         aria-label={lang === 'es' ? 'Ir a proyectos' : 'Go to projects'}

@@ -55,6 +55,7 @@ export default function LanguageHint({ navbarHidden }) {
   return (
     <div
       aria-hidden
+      data-away={!(navbarHidden && arriba) || undefined}
       className={`pointer-events-none fixed inset-x-0 top-0 z-40 hidden transition-opacity duration-500 ease-out md:block ${
         navbarHidden && arriba ? 'opacity-100' : 'opacity-0'
       }`}

@@ -83,10 +83,10 @@ export default function CardOverlayShell({ label, onClose, hint, showHint = true
             // medio segundo tarde.
             exit={{ opacity: 0, transition: { duration: 0.15 } }}
             transition={{ delay: 0.5, duration: 0.3 }}
-            className="pointer-events-none absolute inset-x-0 bottom-6 space-y-0.5 text-center font-mono text-[10px] leading-tight text-slate-400"
+            className="overlay-hint pointer-events-none absolute inset-x-0 mx-auto w-max text-center text-sm font-medium leading-tight text-slate-200"
           >
-            <p>{hint.flip}</p>
-            <p className="text-slate-500">{hint.close}</p>
+            {hint.move && <p>{hint.move}</p>}
+            <p className="text-[13px] font-normal text-slate-400">{hint.close}</p>
           </m.div>
         )}
       </AnimatePresence>

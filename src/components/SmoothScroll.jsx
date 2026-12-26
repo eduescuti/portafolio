@@ -31,8 +31,31 @@ export default function SmoothScroll() {
     }
     rafId = requestAnimationFrame(raf)
 
+    // Contacto mide justo una pantalla, pero la rueda casi nunca frena en su borde y quedaba
+    // una franja de Trayectoria arriba. Si se frena cerca, la página termina de acomodarse.
+    // Sólo en el sentido en que venía: nunca devuelve a quien se está yendo.
+    let settleTimer
+    const settleOnContact = () => {
+      window.clearTimeout(settleTimer)
+      settleTimer = window.setTimeout(() => {
+        const contact = document.getElementById('contact')
+        if (!contact || window.innerWidth < 1024) return
+        const { top } = contact.getBoundingClientRect()
+        const arriving = lenis.direction > 0 && top > 1 && top < window.innerHeight * 0.25
+        const returning = lenis.direction < 0 && top < -1 && top > -60
+        if (arriving || returning) lenis.scrollTo(window.scrollY + top, { duration: 0.7 })
+      }, 120)
+    }
+    const onWheel = () => {
+      lenis.off('scroll', settleOnContact)
+      lenis.on('scroll', settleOnContact)
+    }
+    window.addEventListener('wheel', onWheel, { passive: true })
+
     return () => {
       cancelAnimationFrame(rafId)
+      window.clearTimeout(settleTimer)
+      window.removeEventListener('wheel', onWheel)
       lenis.destroy()
       delete window.__lenis
     }

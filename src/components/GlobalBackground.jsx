@@ -11,7 +11,10 @@ import { useCoarsePointer } from '../lib/useDeviceCapabilities'
  *
  * Optimización mobile: el glow que sigue al cursor se apaga en táctil (no aporta y
  * cuesta caro), y el movimiento va por `transform` (x/y) en vez de left/top para
- * resolverse en el compositor (sin layout ni paint). Blur y blobs se reducen en mobile.
+ * resolverse en el compositor (sin layout ni paint).
+ *
+ * Los resplandores son degradados con el perfil de un círculo desenfocado (`.aurora-blob`) y
+ * no `blur()`: se ven igual, pero un filtro sobre algo que se mueve se recalcula en cada cuadro.
  */
 export default function GlobalBackground() {
   const reduce = useReducedMotion()
@@ -42,15 +45,15 @@ export default function GlobalBackground() {
       <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_50%_0%,#0f2340_0%,#0a1628_55%,#070f1d_100%)]" />
 
       {/* Aurora que deriva. En mobile: menos blur y (vía CSS) sin animación. */}
-      <div className="animate-aurora absolute -left-40 -top-40 h-[600px] w-[600px] rounded-full bg-accent/12 blur-2xl md:blur-3xl" />
-      <div className="animate-aurora-2 absolute -right-40 top-1/3 h-[560px] w-[560px] rounded-full bg-indigo-600/12 blur-2xl md:blur-3xl" />
+      <div className="animate-aurora absolute -left-40 -top-40 h-[600px] w-[600px] aurora-blob [--blob:var(--color-accent)] [--blob-a:12%]" />
+      <div className="animate-aurora-2 absolute -right-40 top-1/3 h-[560px] w-[560px] aurora-blob [--blob:var(--color-indigo-600)] [--blob-a:12%]" />
       {/* Tercer blob solo desde md: en mobile ahorramos un área grande de repintado. */}
-      <div className="animate-aurora-3 absolute bottom-0 left-1/4 hidden h-[520px] w-[520px] rounded-full bg-violet-600/10 blur-3xl md:block" />
+      <div className="animate-aurora-3 absolute bottom-0 left-1/4 hidden h-[520px] w-[520px] aurora-blob [--blob:var(--color-violet-600)] [--blob-a:10%] md:block" />
 
       {/* Glow que sigue el cursor (solo desktop con puntero fino) */}
       {cursorGlow && (
         <m.div
-          className="absolute left-0 top-0 h-[42rem] w-[42rem] rounded-full bg-accent/10 blur-[120px]"
+          className="absolute left-0 top-0 h-[42rem] w-[42rem] aurora-blob [--blob-blur:120px] [--blob:var(--color-accent)] [--blob-a:10%]"
           style={{ x: tx, y: ty, willChange: 'transform' }}
         />
       )}

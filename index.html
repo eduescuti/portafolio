@@ -10,13 +10,113 @@
   <meta name="author" content="Eduardo Escuti" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
+  <!-- No frena el primer dibujo: hasta que llega, se ve la pantalla de carga. -->
+  <link id="fonts"
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet" />
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet" />
+    <style>#splash { display: none }</style>
+  </noscript>
   <title>Eduardo Escuti | Portafolio</title>
+  <!-- Pantalla de carga (la abre src/lib/splash.js). Va inline para verse antes que nada.
+       Todo se mueve con transform: sigue fluido aunque el JS esté trabajando. -->
+  <style>
+    html { background: #0a1628 }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(120% 120% at 50% 0%, #0f2340 0%, #0a1628 55%, #070f1d 100%);
+      touch-action: none;
+      transition: opacity .65s ease .05s;
+      /* Si el sitio no arranca, no se queda para siempre. */
+      animation: splash-give-up .4s 9s forwards;
+    }
+
+    #splash .letters {
+      position: relative;
+      width: clamp(150px, 16vw, 230px);
+      aspect-ratio: 214 / 120;
+      overflow: hidden;
+      -webkit-mask: var(--letters) center / contain no-repeat;
+      mask: var(--letters) center / contain no-repeat;
+      --letters: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 214 120'%3E%3Cpath d='M0 0h78v23H26v25h47v23H26v26h52v23H0zM92 0h78v23h-52v25h47v23h-47v26h52v23H92z'/%3E%3Ccircle cx='198' cy='105' r='15'/%3E%3C/svg%3E");
+      background: rgba(126, 176, 255, .16);
+      transition: transform .7s cubic-bezier(.3, 0, .2, 1);
+    }
+
+    #splash .sea {
+      position: absolute;
+      inset: 0;
+      transform: translateY(108%);
+      animation: splash-rise 1.5s cubic-bezier(.2, .6, .3, 1) forwards;
+    }
+
+    #splash .sea div {
+      position: absolute;
+      inset: -14% 0 0;
+      transition: transform .26s ease-out;
+    }
+
+    #splash .wave {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 300%;
+      height: 130%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop stop-color='%23cfe2ff'/%3E%3Cstop offset='.12' stop-color='%237eb0ff'/%3E%3Cstop offset='1' stop-color='%232f6ff0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 10C33 -3 67 -3 100 10S167 23 200 10V160H0z'/%3E%3C/svg%3E") 0 0 / 33.334% 100% repeat-x;
+      animation: splash-drift 1.5s linear infinite;
+    }
+
+    #splash .wave.back {
+      opacity: .4;
+      transform: translateX(-20%);
+      animation-duration: 2.3s;
+      animation-direction: reverse;
+    }
+
+    #splash[data-state] .sea div { transform: translateY(-46%) scaleY(1.5) }
+
+    #splash[data-state='open'] {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #splash[data-state='open'] .letters { transform: scale(1.35) }
+
+    @keyframes splash-rise { to { transform: translateY(22%) } }
+
+    @keyframes splash-drift { from { transform: translateX(0) } to { transform: translateX(-33.334%) } }
+
+    @keyframes splash-give-up { to { opacity: 0; visibility: hidden } }
+
+    @media (prefers-reduced-motion: reduce) {
+      #splash .sea { transform: none; animation: none }
+      #splash .wave { animation: none }
+      #splash .letters { transition: none }
+      #splash[data-state='open'] .letters { transform: none }
+    }
+  </style>
 </head>
 
 <body>
+  <div id="splash" role="status" aria-label="Cargando">
+    <div class="letters">
+      <div class="sea">
+        <div><span class="wave back"></span><span class="wave"></span></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Un link directo a una carta va derecho al contenido.
+    if (/[?&]card=/.test(location.search)) document.getElementById('splash').remove()
+  </script>
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

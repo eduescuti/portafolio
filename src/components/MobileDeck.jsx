@@ -48,6 +48,7 @@ export default function MobileDeck({
   reduce,
   flipped,
   onCardFlip,
+  learned,
   counted,
   onCardCounted,
   onClose,
@@ -211,6 +212,7 @@ export default function MobileDeck({
                     // que la dejaste. El registro lo lleva `ProjectDeck` (ver `flipped`).
                     initialBack={flipped.has(i)}
                     onFlip={(back) => onCardFlip(i, back)}
+                    learned={learned}
                     instant={counted.has(i)}
                     onCounted={() => onCardCounted(i)}
                     // Sin `onDeckNavigate`: en mobile no hay arrastre, navega el scroll.

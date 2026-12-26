@@ -283,7 +283,7 @@ function SectionLabel({ children, className = '' }) {
  * hace falta UNA marca, y traer un parser entero para eso sería pagar un kilobyte por
  * carácter.
  */
-function Highlighted({ text }) {
+export function Highlighted({ text }) {
   if (!text) return null
   const parts = text.split(/\*\*(.+?)\*\*/g)
   return (
@@ -557,6 +557,7 @@ export default function DeckCard({
   initialBack = false,
   onDeckNavigate,
   onFlip,
+  learned = false,
   instant,
   onCounted,
 }) {
@@ -615,6 +616,7 @@ export default function DeckCard({
       drag={onDeckNavigate ? 'deck' : false}
       onDeckNavigate={onDeckNavigate}
       onFlip={onFlip}
+      nudge={!learned}
       front={() => face(true, reduce ? false : 'edge')}
       back={back}
     />

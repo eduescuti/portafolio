@@ -10,8 +10,11 @@ import ScrollToTop from './components/ScrollToTop'
 import GlobalBackground from './components/GlobalBackground'
 import SmoothScroll from './components/SmoothScroll'
 import DeferredSections from './components/DeferredSections'
+import { useSplash } from './lib/splash'
 
 export default function App() {
+  useSplash()
+
   return (
     // LazyMotion + `m` cargan solo el subset necesario de Motion (bundle inicial mucho
     // menor). domMax hace falta por el `drag` con el que se giran las cartas; ya no por
@@ -20,7 +23,9 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <SmoothScroll />
         <GlobalBackground />
-        <div className="relative min-h-[100svh] overflow-x-hidden">
+        {/* `clip` y no `hidden`: hidden crea un contenedor de scroll y rompe el `sticky` del
+            mazo de Proyectos. */}
+        <div className="relative min-h-[100svh] overflow-x-clip">
           <Navbar />
           <main>
             <Hero />

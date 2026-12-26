@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import { buildDeck } from '../lib/projectDeck'
 import { getRarity, sweepTone } from '../lib/rarity'
 import { useIsDesktop } from '../lib/useDeviceCapabilities'
 import CardOverlayShell from './CardOverlayShell'
 import DesktopDeck from './DesktopDeck'
+import FlipCue from './FlipCue'
 import MobileDeck from './MobileDeck'
 
 /**
@@ -57,7 +59,11 @@ export default function ProjectDeck({
     initialBack ? new Set([originIndex]) : new Set()
   )
 
+  // Ya giró alguna carta: desde ahí se va la indicación y la carta deja de amagar.
+  const [learned, setLearned] = useState(initialBack)
+
   const onCardFlip = useCallback((i, back) => {
+    setLearned(true)
     setFlipped((prev) => {
       // El flipper avisa en cada giro asentado, incluso cuando vuelve al estado en el que
       // ya estaba: devolver el mismo Set evita un render que no cambia nada.
@@ -111,17 +117,16 @@ export default function ProjectDeck({
   const many = deck.length > 1
 
   const hint = {
-    flip: many
+    // Que la carta se da vuelta lo dice `FlipCue`, arriba de ella.
+    move: many
       ? isDesktop
         ? es
-          ? 'Tocá para girar · Deslizá para ver más'
-          : 'Tap to flip · Swipe for more'
+          ? 'Deslizá para ver más'
+          : 'Swipe for more'
         : es
-          ? 'Tocá para girar · Deslizá hacia abajo para ver más'
-          : 'Tap to flip · Swipe down for more'
-      : es
-        ? 'Tocá para girar'
-        : 'Tap to flip',
+          ? 'Deslizá hacia abajo para ver más'
+          : 'Swipe down for more'
+      : null,
     close: es ? 'Tocá afuera para cerrar' : 'Tap outside to close',
   }
 
@@ -140,6 +145,7 @@ export default function ProjectDeck({
     reduce,
     flipped,
     onCardFlip,
+    learned,
     counted,
     onCardCounted,
   }
@@ -150,7 +156,7 @@ export default function ProjectDeck({
       onClose={onClose}
       hint={hint}
       // Se va al primer giro o al primer cambio de carta. Con la carta ya girada por deep
-      // link ni se muestra: la pista de "tocá para girar" llegaría tarde.
+      // link ni se muestra: la pista llegaría tarde.
       showHint={!interacted}
     >
       {isDesktop ? (
@@ -158,6 +164,16 @@ export default function ProjectDeck({
       ) : (
         <MobileDeck {...shared} onClose={onClose} />
       )}
+
+      <AnimatePresence>
+        {/* En el teléfono, arriba de las capturas asoma la carta anterior: ahí no hay lugar. */}
+        {!learned && (isDesktop || index === 0) && (
+          <FlipCue
+            label={es ? 'Tocá la carta para darla vuelta' : 'Tap the card to flip it'}
+            cardTop={target.top}
+          />
+        )}
+      </AnimatePresence>
     </CardOverlayShell>
   )
 }

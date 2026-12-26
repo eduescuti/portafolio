@@ -236,7 +236,7 @@ function createWater() {
 }
 
 /** Arma la escena. Devuelve `null` si el equipo no puede dibujarla con la placa de video. */
-function createScene({ canvas, animate }) {
+function createScene({ canvas, animate, settled }) {
   const gl = canvas.getContext('webgl2', {
     alpha: true,
     antialias: false, // Los puntos ya salen suaves del shader.
@@ -311,9 +311,10 @@ function createScene({ canvas, animate }) {
   let frame = 0
   let last = 0
   let clock = 4 // el oleaje ya viene andando
-  let age = animate ? 0 : 60
+  let age = animate && !settled ? 0 : 60
   let lost = false
   let page = null
+  let announced = false
   let quiet = [-2, -2, -2, -2]
   const origin = { x: 400, z: 0 }
   let surge = 0 // cuánto levantó el oleaje el scroll
@@ -535,6 +536,10 @@ function createScene({ canvas, animate }) {
       gl.drawArrays(gl.POINTS, 0, Math.floor(points.count * share))
     }
     if (bloom) drawGlow()
+    if (page && !announced) {
+      announced = true
+      self.postMessage('ready')
+    }
   }
 
   // Si el equipo no llega a un ritmo fluido se baja primero la nitidez, después se saca el
@@ -632,6 +637,8 @@ function createScene({ canvas, animate }) {
 
 let scene = null
 self.onmessage = ({ data: { type, payload } }) => {
-  if (type === 'init') scene = createScene(payload)
-  else scene?.[type](payload)
+  if (type === 'init') {
+    scene = createScene(payload)
+    if (!scene) self.postMessage('unavailable')
+  } else scene?.[type](payload)
 }

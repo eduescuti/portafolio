@@ -7,6 +7,7 @@ import { ageFrom, yearsSince } from '../lib/careerStats'
 import { useLanguage } from '../context/LanguageContext'
 import { useCardOverlay } from '../lib/useCardOverlay'
 import { getRarity, sweepTone } from '../lib/rarity'
+import { useSplashOpen } from '../lib/splash'
 import AnimatedCounter from './AnimatedCounter'
 import CardSweep, { EdgeSweep } from './CardSweep'
 import ContributionGraph from './ContributionGraph'
@@ -135,7 +136,7 @@ function CardBack({ lang, active, shine = false, tone = 'default' }) {
         <div className="relative mx-5 grid grid-cols-3 divide-x divide-white/10 border-y border-white/10">
           <div className="px-1 py-3 text-center">
             <p className="text-3xl font-bold leading-none text-white tabular-nums">
-              <AnimatedCounter value={expYears} decimals={1} />
+              <AnimatedCounter value={expYears} decimals={expYears.toFixed(1).endsWith('.0') ? 0 : 1} />
             </p>
             <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.15em] text-slate-500">
               {es ? 'años exp.' : 'yrs exp.'}
@@ -213,6 +214,7 @@ export default function ProfileCard() {
   const reduce = useReducedMotion()
   const { lang } = useLanguage()
   const [wobble, setWobble] = useState(false)
+  const revealed = useSplashOpen()
 
   const { ref, open, hidden, geometry, openCard, closeCard, onExitComplete } = useCardOverlay({
     ratio: HERO_RATIO,
@@ -227,10 +229,11 @@ export default function ProfileCard() {
   const idle = inView && !reduce && !open
 
   useEffect(() => {
-    if (!inView || reduce || wobbleShown) return
+    // Tapada por la pantalla de carga, el balanceo se perdería.
+    if (!inView || !revealed || reduce || wobbleShown) return
     wobbleShown = true
     setWobble(true)
-  }, [inView, reduce])
+  }, [inView, reduce, revealed])
 
   const handleOpen = () => openCard()
 
@@ -258,15 +261,9 @@ export default function ProfileCard() {
           transition={{ duration: 1.2, ease: 'easeInOut', delay: 0.8 }}
           className="h-full [transform-style:preserve-3d]"
         >
-          {/* Capa 2 — flotación y balanceo continuos, desfasados entre sí */}
-          <m.div
-            animate={idle ? { y: [0, -6, 0], rotate: [0, 0.6, 0] } : { y: 0, rotate: 0 }}
-            transition={{
-              y: { duration: 5, repeat: Infinity, ease: 'easeInOut' },
-              rotate: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.4 },
-            }}
-            className="h-full"
-          >
+          {/* Capa 2 — flotación y balanceo continuos, desfasados entre sí. En CSS y no en
+              Motion: así los mueve el compositor y no cuestan nada del hilo principal. */}
+          <div className="card-float h-full" data-off={open || undefined} data-paused={!inView || undefined}>
             {/* Capa 3 — hover de escritorio (en touch Motion no dispara whileHover) */}
             <m.div
               whileHover={reduce ? undefined : { y: -8, rotate: -1 }}
@@ -277,7 +274,9 @@ export default function ProfileCard() {
               <m.div
                 aria-hidden
                 animate={idle ? { opacity: [0.5, 0.8, 0.5] } : { opacity: 0.6 }}
-                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                transition={
+                  idle ? { duration: 5, repeat: Infinity, ease: 'easeInOut' } : { duration: 0.4 }
+                }
                 className="pointer-events-none absolute -inset-2.5 rounded-[1.75rem] bg-gradient-to-br from-accent/30 to-indigo-600/20 blur-xl lg:-inset-4 lg:rounded-[2.5rem] lg:blur-2xl"
               />
 
@@ -290,7 +289,7 @@ export default function ProfileCard() {
 
               <CardFront shine={idle ? 'surface' : false} tone={HERO_TONE} />
             </m.div>
-          </m.div>
+          </div>
         </m.div>
       </div>
 
@@ -310,7 +309,7 @@ export default function ProfileCard() {
               label={profile.name}
               flipLabel={lang === 'es' ? 'Girar la tarjeta' : 'Flip the card'}
               hint={{
-                flip: lang === 'es' ? 'Deslizá o tocá para girar' : 'Swipe or tap to flip',
+                move: lang === 'es' ? 'Deslizá o tocá para girar' : 'Swipe or tap to flip',
                 close: lang === 'es' ? 'Tocá afuera para cerrar' : 'Tap outside to close',
               }}
               front={() => (

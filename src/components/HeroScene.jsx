@@ -1,13 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import { hasSplash, markSceneReady } from '../lib/splash'
+import { OUT_OF_VIEW } from '../lib/usePauseAway'
 
-// El texto y la foto entran primero; el mar aparece apenas terminan.
-const ENTRANCE_MS = 900
+// Sin pantalla de carga que lo tape, el mar espera a que entren el texto y la foto.
+const ENTRANCE_MS = hasSplash ? 0 : 900
 
 /**
  * Mar de partículas detrás del contenido del Hero (ver `lib/particleSea.js`). El código se
- * descarga recién cuando terminó la entrada, y la animación corre sólo mientras el Hero
- * está en pantalla.
+ * descarga aparte, detrás de la pantalla de carga, y la animación corre sólo mientras el
+ * Hero está en pantalla.
  */
 export default function HeroScene({ contentRef, anchorRef }) {
   const layerRef = useRef(null)
@@ -33,23 +35,31 @@ export default function HeroScene({ contentRef, anchorRef }) {
           content: contentRef.current,
           anchor: anchorRef.current.querySelector('[role="button"]') ?? anchorRef.current,
           animate: !reduce,
+          settled: hasSplash,
+          onReady: markSceneReady,
         })
+        if (!scene) markSceneReady()
         if (visible) scene?.start()
       } catch (error) {
         // Es decoración: si falla, el Hero queda como siempre.
+        markSceneReady()
         if (import.meta.env.DEV) console.warn(error)
       }
     }
 
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
-      if (!visible) return scene?.stop()
+      if (!visible) {
+        // La página abrió más abajo: no hay mar que esperar.
+        markSceneReady()
+        return scene?.stop()
+      }
       scene?.start()
       if (!requested) {
         requested = true
         timer = setTimeout(load, ENTRANCE_MS)
       }
-    })
+    }, OUT_OF_VIEW)
     observer.observe(canvas)
 
     return () => {

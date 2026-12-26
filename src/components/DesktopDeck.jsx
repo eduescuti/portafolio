@@ -46,6 +46,7 @@ export default function DesktopDeck({
   reduce,
   flipped,
   onCardFlip,
+  learned,
   counted,
   onCardCounted,
 }) {
@@ -181,6 +182,7 @@ export default function DesktopDeck({
                   initialBack={flipped.has(i)}
                   onDeckNavigate={go}
                   onFlip={(back) => onCardFlip(i, back)}
+                  learned={learned}
                   instant={counted.has(i)}
                   onCounted={() => onCardCounted(i)}
                 />

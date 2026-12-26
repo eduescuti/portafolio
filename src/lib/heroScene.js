@@ -34,12 +34,17 @@ export const canDrawInWorker = (canvas) =>
  *
  * - `content` / `anchor`: el bloque del Hero y la foto, para que la escena
  *   sepa dónde no competir con las letras.
+ * - `settled`: arranca con todo ya aparecido, sin la entrada.
+ * - `onReady`: el primer cuadro ya se ve, o el equipo no puede dibujarlo.
  * - `animate: false` dibuja un solo cuadro quieto (movimiento reducido).
  */
-export function connectScene(canvas, worker, { content, anchor, animate }) {
+export function connectScene(canvas, worker, { content, anchor, animate, settled = false, onReady }) {
+  // El worker avisa una sola vez: al dibujar el primer cuadro, o si no puede dibujar.
+  worker.onmessage = onReady
+  worker.onerror = onReady
   const send = (type, payload, transfer) => worker.postMessage({ type, payload }, transfer)
   const offscreen = canvas.transferControlToOffscreen()
-  send('init', { canvas: offscreen, animate }, [offscreen])
+  send('init', { canvas: offscreen, animate, settled }, [offscreen])
 
   const sendScroll = () => send('scroll', canvas.getBoundingClientRect().top)
   const sendLayout = () => {

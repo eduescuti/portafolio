@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, m, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import { DECK_PEEK } from '../lib/projectDeck'
@@ -20,14 +20,28 @@ const TILT_DEG = 10
 const TILT_SPRING = { stiffness: 150, damping: 18 }
 
 /**
- * Figurita de proyecto en la grilla. Tocarla abre el mazo del proyecto (`ProjectDeck`).
+ * Figurita de proyecto. Tocarla abre el mazo del proyecto (`ProjectDeck`).
+ *
+ * Las tres últimas props son para cuando va apilada en `ProjectsShowcase`: `originRef` es el
+ * hueco desde donde se abre, `openRef` recibe la función que la abre y `current: false` la
+ * saca del recorrido del teclado.
  *
  * En reposo NO anima nada — ni flotación ni barrido en loop. Seis cartas latiendo a la vez
  * es justo el costo que este rediseño vino a sacar. Todo lo que da la sensación de "carta"
  * —el halo de rareza, el barrido y la inclinación 3D— vive en el hover de escritorio, que
  * ocurre de a una carta por vez.
  */
-export default function ProjectCard({ project, t, lang, autoOpen, onOpened, onClosed }) {
+export default function ProjectCard({
+  project,
+  t,
+  lang,
+  autoOpen,
+  onOpened,
+  onClosed,
+  originRef,
+  openRef,
+  current = true,
+}) {
   const reduce = useReducedMotion()
   const coarse = useCoarsePointer()
   const isDesktop = useIsDesktop()
@@ -54,6 +68,7 @@ export default function ProjectCard({ project, t, lang, autoOpen, onOpened, onCl
   const peek = isDesktop ? DECK_PEEK : 0
   const { ref, open, hidden, geometry, openCard, closeCard, onExitComplete } = useCardOverlay({
     ratio: RATIO,
+    originRef,
     targetOptions: {
       max: isDesktop ? 780 : 420,
       peek,
@@ -83,11 +98,13 @@ export default function ProjectCard({ project, t, lang, autoOpen, onOpened, onCl
     if (openCard()) onOpened?.(project.id, () => closeRef.current())
   }, [onOpened, openCard, project.id, resetTilt])
 
+  useImperativeHandle(openRef, () => handleOpen, [handleOpen])
+
   // Apertura por link directo. Si la figurita quedó fuera de pantalla su rect no sirve
   // como origen del FLIP: en ese caso se abre con fade + scale desde el centro.
   useEffect(() => {
     if (!autoOpen) return
-    const rect = ref.current?.getBoundingClientRect()
+    const rect = (originRef ?? ref).current?.getBoundingClientRect()
     const visible =
       Boolean(rect) && rect.width > 0 && rect.top < window.innerHeight && rect.bottom > 0
 
@@ -129,6 +146,7 @@ export default function ProjectCard({ project, t, lang, autoOpen, onOpened, onCl
         onClick={handleOpen}
         aria-label={t(project.title)}
         aria-haspopup="dialog"
+        tabIndex={current ? undefined : -1}
         style={{ visibility: hidden ? 'hidden' : 'visible' }}
         {...hoverProps}
         // `block` y no el inline-block que trae <button>: si no, queda apoyado en una

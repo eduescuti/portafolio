@@ -18,8 +18,11 @@ import { computeTarget } from './cardGeometry'
  * horizontal en desktop): se lee desde una ref para no re-suscribir el listener de
  * resize en cada cambio.
  */
-export function useCardOverlay({ ratio, targetOptions }) {
+export function useCardOverlay({ ratio, targetOptions, originRef }) {
   const ref = useRef(null)
+  // De dónde sale la carta al abrirse. Por defecto es la carta chica misma; el mazo pasa el
+  // hueco donde está apoyada, porque la carta ahí va inclinada y su rect saldría deformado.
+  const measureRef = originRef ?? ref
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const [geometry, setGeometry] = useState(null)
@@ -40,7 +43,7 @@ export function useCardOverlay({ ratio, targetOptions }) {
    */
   const openCard = useCallback((options = {}) => {
     const target = computeTarget(ratioRef.current, optionsRef.current)
-    const rect = options.instant ? null : ref.current?.getBoundingClientRect()
+    const rect = options.instant ? null : measureRef.current?.getBoundingClientRect()
 
     if (!options.instant && !rect) return false
 
@@ -55,7 +58,7 @@ export function useCardOverlay({ ratio, targetOptions }) {
     setHidden(true)
     setOpen(true)
     return true
-  }, [])
+  }, [measureRef])
 
   const closeCard = useCallback(() => {
     setOpen(false)
@@ -68,13 +71,13 @@ export function useCardOverlay({ ratio, targetOptions }) {
   useEffect(() => {
     if (!open) return
     const onResize = () => {
-      const rect = ref.current?.getBoundingClientRect()
+      const rect = measureRef.current?.getBoundingClientRect()
       if (!rect) return
       setGeometry({ originRect: rect, target: computeTarget(ratioRef.current, optionsRef.current) })
     }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
-  }, [open])
+  }, [open, measureRef])
 
   // Se pasa a <AnimatePresence onExitComplete>. El foco espera al repintado: sobre un
   // elemento todavía `visibility: hidden` el focus() no tiene efecto y el teclado se

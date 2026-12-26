@@ -39,12 +39,11 @@ function maxScrollTop() {
 }
 
 /**
- * Timeline y Contact usan .cv-auto (content-visibility: auto): mientras están
- * lejos del viewport el navegador NO las layoutea y usa el alto estimado de
- * contain-intrinsic-size. Medir en ese estado da posiciones falsas —y encima la
- * de Contact depende del alto de Timeline, que está arriba—. Forzamos el render
- * de todas para medir y lo devolvemos atrás enseguida: el resultado es la
- * posición del documento ya renderizado, que es justo donde vamos a terminar.
+ * Las secciones con .cv-auto (content-visibility: auto) no se layoutean mientras están
+ * lejos del viewport: el navegador usa el alto estimado de contain-intrinsic-size. Medir
+ * en ese estado da posiciones falsas. Forzamos el render de todas para medir y lo
+ * devolvemos atrás enseguida: el resultado es la posición del documento ya renderizado,
+ * que es justo donde vamos a terminar.
  */
 function measureRendered(measure) {
   const skipped = document.querySelectorAll('.cv-auto')
@@ -76,6 +75,13 @@ export function getSectionScrollTop(id) {
   // El Hero ocupa el viewport completo y ya trae su propio pt-20: su aterrizaje
   // natural es el tope de la página.
   if (id === 'hero') return 0
+
+  // Secciones a pantalla completa: aterrizan en su borde, sin descontar la barra.
+  if (section.dataset.landing === 'top') {
+    return measureRendered(() =>
+      Math.min(section.getBoundingClientRect().top + window.scrollY, maxScrollTop())
+    )
+  }
 
   const container = section.querySelector('.section-container') ?? section
 
@@ -115,20 +121,24 @@ function refreshLenisLimit() {
   window.__lenis?.resize()
 }
 
-function scrollRaw(top, instant) {
+function scrollRaw(top, instant, duration = 0.5) {
   refreshLenisLimit()
   const lenis = window.__lenis
   if (lenis) {
-    lenis.scrollTo(top, instant ? { immediate: true } : { duration: 0.5 })
+    lenis.scrollTo(top, instant ? { immediate: true } : { duration })
   } else {
     window.scrollTo({ top, behavior: instant ? 'auto' : 'smooth' })
   }
 }
 
+/** Lleva la página a una altura puntual, con el scroll que corresponda al dispositivo. */
+export function scrollToY(top, { instant = false } = {}) {
+  scrollRaw(top, instant || prefersReducedMotion(), 0.9)
+}
+
 /**
- * Segunda pasada al terminar el scroll: Timeline y Contact usan .cv-auto
- * (content-visibility) y mientras están fuera de pantalla el navegador estima su
- * alto, así que la medición inicial puede quedar corrida. Se salta si el usuario
+ * Segunda pasada al terminar el scroll: las secciones con .cv-auto (content-visibility)
+ * tienen un alto estimado mientras están fuera de pantalla, así que la medición inicial puede quedar corrida. Se salta si el usuario
  * tomó el control del scroll en el medio, para no arrancarle la página.
  */
 function correctAfterSettle(id, wasInterrupted) {

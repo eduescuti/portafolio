@@ -34,7 +34,7 @@ function cleanUrl() {
 }
 
 /** Deja la sección de Proyectos en pantalla sin animar: el destino es medible enseguida. */
-function jumpToProjects() {
+export function jumpToProjects() {
   const top = getSectionScrollTop('projects')
   if (top == null) return
   const lenis = window.__lenis
@@ -55,12 +55,14 @@ function jumpToProjects() {
  * La cadena popstate → onPop → cerrar la carta → `closeCard()` es SÍNCRONA a propósito,
  * para que la bandera se consuma en el mismo tick en que se puso.
  */
-export function useCardLink({ projects, onDeepLink, onPop }) {
+export function useCardLink({ projects, onDeepLink, onPop, onJump = jumpToProjects }) {
   const fromPopRef = useRef(false)
   const onPopRef = useRef(onPop)
   const onDeepLinkRef = useRef(onDeepLink)
+  const onJumpRef = useRef(onJump)
   onPopRef.current = onPop
   onDeepLinkRef.current = onDeepLink
+  onJumpRef.current = onJump
 
   const pushCard = useCallback((id) => {
     const url = new URL(window.location.href)
@@ -108,7 +110,7 @@ export function useCardLink({ projects, onDeepLink, onPop }) {
     // Dos frames antes de avisar: uno para que el salto de scroll se aplique y otro para
     // que el layout de la grilla quede asentado. Recién ahí el rect de la figurita sirve
     // como origen del FLIP.
-    jumpToProjects()
+    onJumpRef.current(id)
     let raf2 = 0
     const raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => onDeepLinkRef.current?.({ id, back, index }))

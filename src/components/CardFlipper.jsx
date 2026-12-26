@@ -12,6 +12,8 @@ import { useCoarsePointer } from '../lib/useDeviceCapabilities'
  * y la carta dejó de ser dueña del gesto. La tarjeta del Hero, que no tiene mazo, sigue
  * girando también con arrastre vía `drag="flip"`.
  *
+ * `nudge` hace que la carta amague a darse vuelta un par de veces, para mostrar que se puede.
+ *
  * El dorso se monta recién al primer giro: así los contadores y las tiras de tecnologías
  * arrancan cuando se ven y no cuando se abre la carta.
  */
@@ -23,6 +25,7 @@ export default function CardFlipper({
   initialBack = false,
   drag = false,
   tilt = true,
+  nudge = false,
   onFlip,
   onDeckNavigate,
   radius = 'rounded-2xl lg:rounded-[2rem]',
@@ -78,6 +81,20 @@ export default function CardFlipper({
     // la inercia al dedo justo mientras el usuario está scrolleando.
     cardRef.current?.focus({ preventScroll: true })
   }, [])
+
+  // El amague. Cualquier giro lo corta solo: anima el mismo valor.
+  useEffect(() => {
+    if (!nudge || reduce || angleRef.current !== 0) return
+    const swing = animate(rotate, [0, 22, -6, 0], {
+      delay: 0.9,
+      duration: 1.3,
+      times: [0, 0.42, 0.78, 1],
+      ease: 'easeInOut',
+      repeat: 3,
+      repeatDelay: 2.4,
+    })
+    return () => swing.stop()
+  }, [nudge, reduce, rotate])
 
   // Al cerrar, la carta se desgira mientras se encoge: tiene que aterrizar mostrando el
   // frente, porque es el frente lo que dibuja la figurita chica que la está esperando en
