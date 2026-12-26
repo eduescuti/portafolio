@@ -65,7 +65,9 @@ export default function HeroScene({ contentRef, anchorRef }) {
     <div
       ref={layerRef}
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 top-0 h-[100svh] lg:h-full"
+      // Todo el alto del Hero y no el de la pantalla (svh): en el celular el Hero también mide
+      // lo que ocupan las barras del navegador, y ahí quedaba una franja sin partículas.
+      className="pointer-events-none absolute inset-0"
     />
   )
 }
