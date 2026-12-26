@@ -28,6 +28,9 @@
    lee con getNavHeight() (src/lib/scrollTo.js) y el CSS la usa de fallback. */
 :root {
   --nav-h: 64px;
+  /* Lo que ocupan las barras del navegador del celular cuando están a la vista (0 en
+     desktop): la pantalla con ellas escondidas (lvh) menos con ellas puestas (svh). */
+  --browser-bars: calc(100lvh - 100svh);
   --nav-gap: 32px;
 }
 

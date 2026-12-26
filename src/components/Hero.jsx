@@ -64,9 +64,11 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      // En mobile el Hero mide exactamente la pantalla visible (svh: con las barras del
-      // navegador puestas) y el contenido se estira hasta llenarla; ver la carta, abajo.
-      className="relative flex min-h-[100svh] items-stretch overflow-hidden pb-12 pt-[calc(var(--nav-h)+1rem)] short:pb-10 short:max-lg:pb-5 shorter:max-lg:pt-[calc(var(--nav-h)+0.5rem)] lg:items-center lg:pb-8 lg:pt-24"
+      // En mobile el Hero mide la pantalla con las barras del navegador escondidas (lvh), así
+      // Proyectos nunca asoma al volver arriba, que es cuando Chrome las deja ocultas. El
+      // contenido, en cambio, entra siempre en la pantalla con las barras puestas (svh): la
+      // diferencia va como padding inferior.
+      className="relative flex min-h-[100lvh] items-stretch overflow-hidden pb-[calc(3rem+var(--browser-bars))] pt-[calc(var(--nav-h)+1rem)] short:pb-10 short:max-lg:pb-[calc(1.25rem+var(--browser-bars))] shorter:max-lg:pt-[calc(var(--nav-h)+0.5rem)] lg:min-h-[100svh] lg:items-center lg:pb-8 lg:pt-24"
     >
       {/* Blobs aurora locales del hero, encima del fondo global */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
@@ -209,7 +211,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
-        className="absolute bottom-4 left-1/2 -translate-x-1/2 text-slate-500 transition-colors hover:text-accent short:hidden lg:bottom-8"
+        className="absolute bottom-[calc(1rem+var(--browser-bars))] left-1/2 -translate-x-1/2 text-slate-500 transition-colors hover:text-accent short:hidden lg:bottom-8"
         aria-label={lang === 'es' ? 'Ir a proyectos' : 'Go to projects'}
       >
         <ArrowDown size={22} className="animate-bounce" />

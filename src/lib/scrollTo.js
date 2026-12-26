@@ -14,6 +14,11 @@
 import { mountDeferredNow } from './deferredMount'
 
 const CORRECTION_THRESHOLD = 4
+// Sin movimiento durante este rato, el scroll nativo se da por terminado. Antes del primer
+// movimiento se espera más: recién montadas las secciones, puede tardar en arrancar.
+const SETTLE_MS = 300
+const START_MS = 1000
+const MAX_CORRECTIONS = 2
 
 function readPx(name, fallback) {
   const raw = getComputedStyle(document.documentElement).getPropertyValue(name)
@@ -127,11 +132,34 @@ function scrollRaw(top, instant) {
  * tomó el control del scroll en el medio, para no arrancarle la página.
  */
 function correctAfterSettle(id, wasInterrupted) {
-  if (wasInterrupted()) return
+  if (wasInterrupted()) return false
   const target = getSectionScrollTop(id)
-  if (target == null) return
-  if (Math.abs(target - window.scrollY) <= CORRECTION_THRESHOLD) return
+  if (target == null) return false
+  if (Math.abs(target - window.scrollY) <= CORRECTION_THRESHOLD) return false
   scrollRaw(target, prefersReducedMotion())
+  return true
+}
+
+/**
+ * Llama a `onSettle` cuando el scroll nativo se detiene. El respaldo para navegadores sin
+ * `scrollend` mira si la página dejó de moverse y no un plazo fijo: con un plazo, un
+ * recorrido largo (de Contacto al inicio) lo superaba y la corrección relanzaba el scroll a
+ * mitad de camino. Se veía como un tirón.
+ */
+function whenScrollSettles(onSettle, firstWait) {
+  const finish = () => {
+    window.removeEventListener('scrollend', finish)
+    window.removeEventListener('scroll', onScroll)
+    window.clearTimeout(timer)
+    onSettle()
+  }
+  let timer = window.setTimeout(finish, firstWait)
+  const onScroll = () => {
+    window.clearTimeout(timer)
+    timer = window.setTimeout(finish, SETTLE_MS)
+  }
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('scrollend', finish)
 }
 
 export function scrollToSection(id) {
@@ -178,16 +206,18 @@ export function scrollToSection(id) {
 
   window.scrollTo({ top: target, behavior: instant ? 'auto' : 'smooth' })
 
-  let done = false
-  const finish = () => {
-    if (done) return
-    done = true
-    window.removeEventListener('scrollend', finish)
-    window.clearTimeout(timer)
-    stopWatching()
-    correctAfterSettle(id, wasInterrupted)
-  }
-
-  const timer = window.setTimeout(finish, instant ? 60 : 900)
-  window.addEventListener('scrollend', finish)
+  // La corrección también se verifica: si el alto real de una sección se conoce recién al
+  // llegar, la primera puede quedar corta.
+  const settle = (corrections) =>
+    whenScrollSettles(
+      () => {
+        if (corrections < MAX_CORRECTIONS && correctAfterSettle(id, wasInterrupted)) {
+          settle(corrections + 1)
+        } else {
+          stopWatching()
+        }
+      },
+      instant ? 60 : START_MS
+    )
+  settle(0)
 }
