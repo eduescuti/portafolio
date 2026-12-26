@@ -12,6 +12,7 @@ import { useRef } from 'react'
 import { profile } from '../data/portfolio'
 import { useLanguage } from '../context/LanguageContext'
 import { useCoarsePointer } from '../lib/useDeviceCapabilities'
+import HeroScene from './HeroScene'
 import MagneticButton from './MagneticButton'
 import ProfileCard from './ProfileCard'
 import SocialButton from './SocialButton'
@@ -27,9 +28,9 @@ const item = {
 // Chip de estado. Envuelve solo si no entra (adiós al desborde de la pill anterior).
 function StatusChip({ children, dot = false, icon: Icon }) {
   return (
-    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] text-slate-400">
-      {dot && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent animate-pulse-soft" aria-hidden />}
-      {Icon && <Icon size={11} className="shrink-0 text-accent/70" aria-hidden />}
+    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white/20 bg-navy-950/80 px-3 py-1.5 font-mono text-[11px] font-medium text-slate-100 lg:px-3.5 lg:text-[13px]">
+      {dot && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-light animate-pulse-soft" aria-hidden />}
+      {Icon && <Icon size={13} className="shrink-0 text-accent-light" aria-hidden />}
       <span className="truncate">{children}</span>
     </span>
   )
@@ -40,6 +41,8 @@ export default function Hero() {
   const reduce = useReducedMotion()
   const coarse = useCoarsePointer()
   const sectionRef = useRef(null)
+  const contentRef = useRef(null)
+  const photoRef = useRef(null)
 
   // El parallax por scroll cae en el hilo principal (más aún con Lenis en desktop).
   // En mobile lo neutralizamos: el scroll táctil se siente mucho más fluido sin él.
@@ -76,6 +79,8 @@ export default function Hero() {
         <div className="animate-aurora-2 absolute -bottom-40 -left-24 h-[460px] w-[460px] rounded-full bg-indigo-500/15 blur-2xl md:blur-3xl" />
       </div>
 
+      <HeroScene contentRef={contentRef} anchorRef={photoRef} />
+
       {/*
         Orden del DOM: texto → foto → acciones (el mismo del diseño original).
         En mobile se apila con flex-col en ese orden, alineado a la izquierda como en
@@ -88,15 +93,16 @@ export default function Hero() {
         su padding vertical le ganaba a un `py-0` común, empujando todo 56px hacia abajo.
       */}
       <m.div
+        ref={contentRef}
         variants={container}
         initial="hidden"
         animate="visible"
         className="section-container relative flex w-full flex-col items-start justify-center gap-5 text-left max-lg:py-0! short:gap-4 shorter:max-lg:gap-3 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16"
       >
-        <m.div style={{ y: textY }} className="flex flex-col items-start">
+        <m.div style={{ y: textY }} className="over-particles flex flex-col items-start">
           <m.p
             variants={item}
-            className="mb-2 font-mono text-sm text-accent shorter:hidden lg:mb-4"
+            className="mb-2 font-mono text-sm font-medium text-accent-light shorter:hidden lg:mb-4 lg:text-lg"
           >
             {lang === 'es' ? 'Hola, soy' : "Hi, I'm"}
           </m.p>
@@ -108,14 +114,14 @@ export default function Hero() {
             <m.span variants={item} className="block">
               {firstName}
             </m.span>
-            <m.span variants={item} className="gradient-text block">
+            <m.span variants={item} className="gradient-text block from-[#5b96ff]! to-[#a3c8ff]!">
               {lastName}
             </m.span>
           </h1>
 
           <m.p
             variants={item}
-            className="mb-4 text-[clamp(1.125rem,4.8vw,1.5rem)] font-medium leading-snug text-slate-200 short:mb-3 lg:text-2xl"
+            className="mb-4 text-[clamp(1.125rem,4.8vw,1.5rem)] font-semibold leading-snug text-white short:mb-3 lg:mb-5 lg:text-[1.75rem]"
           >
             {mainRole}
             {extraRole.length > 0 && (
@@ -138,6 +144,7 @@ export default function Hero() {
           cosas del hero); la tarjeta en sí vive en ProfileCard.
         */}
         <m.div
+          ref={photoRef}
           variants={item}
           style={{ y: photoY }}
           className="flex max-h-[24rem] w-full flex-1 justify-start lg:row-span-2 lg:max-h-none lg:w-auto lg:justify-end lg:self-center"
@@ -159,7 +166,7 @@ export default function Hero() {
                 propio aria-label y aria-haspopup — repetirlo ensucia el lector. */}
             <p
               aria-hidden
-              className="mt-3 flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-slate-400 lg:hidden"
+              className="mt-3 flex shrink-0 items-center gap-1.5 over-particles font-mono text-[11px] font-medium text-slate-200 lg:hidden"
             >
               <MousePointerClick size={13} className="animate-pulse-soft text-accent" />
               {lang === 'es' ? 'Tocá mi carta' : 'Tap my card'}
@@ -181,7 +188,7 @@ export default function Hero() {
           <div className="flex gap-3">
             <MagneticButton
               href="#contact"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition-colors duration-300 hover:bg-accent-light lg:px-6"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-[#2f6ff0] px-4 py-3 text-sm font-bold text-white shadow-[0_8px_30px_rgba(47,111,240,0.55)] transition-colors duration-300 hover:bg-accent lg:px-6 lg:text-[15px]"
             >
               <Mail size={16} className="shrink-0" />
               {lang === 'es' ? 'Contactame' : 'Contact me'}
@@ -191,7 +198,7 @@ export default function Hero() {
               href={lang === 'es' ? profile.cv.es : profile.cv.en}
               download
               strength={0.25}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold text-slate-200 transition-colors duration-300 hover:border-accent/40 hover:bg-white/5 lg:px-6"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-navy-950/80 px-4 py-3 text-sm font-bold text-white shadow-lg shadow-navy-950/40 transition-colors duration-300 hover:border-accent-light hover:bg-navy-900 lg:px-6 lg:text-[15px]"
             >
               <Download size={16} className="shrink-0" />
               {lang === 'es' ? 'Descargar CV' : 'Download CV'}
@@ -199,9 +206,9 @@ export default function Hero() {
           </div>
 
           <div className="flex items-center gap-2 lg:ml-1">
-            <SocialButton href={profile.github} icon={Github} label="GitHub" />
-            <SocialButton href={profile.linkedin} icon={Linkedin} label="LinkedIn" />
-            <SocialButton href={`mailto:${profile.email}`} icon={Mail} label="Email" />
+            <SocialButton href={profile.github} icon={Github} label="GitHub" solid />
+            <SocialButton href={profile.linkedin} icon={Linkedin} label="LinkedIn" solid />
+            <SocialButton href={`mailto:${profile.email}`} icon={Mail} label="Email" solid />
           </div>
         </m.div>
       </m.div>
@@ -211,7 +218,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
-        className="absolute bottom-[calc(1rem+var(--browser-bars))] left-1/2 -translate-x-1/2 text-slate-500 transition-colors hover:text-accent short:hidden lg:bottom-8"
+        className="absolute bottom-[calc(1rem+var(--browser-bars))] left-1/2 -translate-x-1/2 text-white drop-shadow-[0_1px_6px_rgba(7,15,29,0.9)] transition-colors hover:text-accent-light short:hidden lg:bottom-8"
         aria-label={lang === 'es' ? 'Ir a proyectos' : 'Go to projects'}
       >
         <ArrowDown size={22} className="animate-bounce" />
